@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- CHANGE TAB NAME HERE -->
+    <!-- TAB NAME -->
     <title>Historic Pictures | AI Historical Cinema</title>
     
-    <!-- CHANGE TAB LOGO (FAVICON) HERE -->
+    <!-- TAB LOGO (FAVICON) -->
     <link rel="icon" type="image/x-icon" href="Logo4.jpg">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -52,13 +52,17 @@
             transition: transform 0.5s ease;
         }
 
+        /* Specifically for the break image to see faces */
+        .break-image img {
+            object-position: 50% 20%;
+        }
+
         .carousel-container { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
         .carousel-track { display: flex; transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
         .carousel-item { min-width: 100%; aspect-ratio: 21/9; }
         .mission-carousel-item { min-width: 100%; padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
         .team-carousel-item { min-width: 100%; aspect-ratio: 21/9; }
 
-        /* Secondary Socials below pillars: Grey, no box, no text */
         .secondary-socials-minimal svg { fill: #444; transition: fill 0.3s ease; }
         .secondary-socials-minimal svg:hover { fill: #888; }
 
@@ -68,7 +72,6 @@
         details summary::-webkit-details-marker { display:none; }
         summary { list-style: none; cursor: pointer; outline: none; }
         
-        /* Video wrapper for responsive YouTube */
         .video-container {
             position: relative;
             padding-bottom: 42.85%; /* 21:9 Aspect Ratio */
@@ -84,7 +87,6 @@
             height: 100%;
         }
 
-        /* Nav styling to prevent text overlap */
         nav {
             background: linear-gradient(to bottom, #000 70%, transparent 100%);
         }
@@ -96,7 +98,6 @@
     <nav class="fixed w-full z-50 px-6 py-6 flex justify-between items-center">
         <div class="flex items-center gap-4">
             <div class="w-10 h-10 img-container">
-                <!-- NAV LOGO: Replace Logo4.jpg with your logo file -->
                 <img src="Logo4.jpg" alt="Logo" onerror="this.style.display='none'">
             </div>
             <div class="text-lg tracking-[0.4em] font-light uppercase subheading">Historic Pictures</div>
@@ -114,7 +115,6 @@
     <section id="home" class="min-h-screen flex flex-col items-center justify-center px-6 pt-24">
         <div class="max-w-6xl w-full text-center">
             <div class="w-64 h-64 mx-auto mb-10 img-container">
-                <!-- LANDING PAGE LOGO: Replace Logo4.jpg with your logo file -->
                 <img src="Logo4.jpg" alt="Logo" onerror="this.style.display='none'">
             </div>
             <h1 class="text-5xl md:text-7xl mb-4 tracking-[0.3em] font-light uppercase">Historic Pictures</h1>
@@ -127,23 +127,23 @@
                     <svg class="w-10 h-10 pillar-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
                     <div class="space-y-3 text-center">
                         <h3 class="text-[13px] md:text-sm tracking-[0.5em] uppercase text-white font-serif">The Epics</h3>
-                        <p class="text-[20px] opacity-40 font-light leading-relaxed">Cinematic releases exclusively on YouTube.</p>
+                        <p class="text-[10px] opacity-40 font-light leading-relaxed">Cinematic releases exclusively on YouTube.</p>
                     </div>
                 </a>
                 
-                <a href="https://x.com/historic_ai_pix" target="_blank" class="glass-card p-12 flex flex-col items-center gap-6 group home-pillar">
+                <a href="https://x.com/historic_ai_pix" target="_blank" class="glass-card p-10 flex flex-col items-center gap-6 group home-pillar">
                     <svg class="w-10 h-10 pillar-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                     <div class="space-y-3 text-center">
                         <h3 class="text-[13px] md:text-sm tracking-[0.5em] uppercase text-white font-serif">The Discourse</h3>
-                        <p class="text-[20px] opacity-40 font-light leading-relaxed">Articles, blogs, and community on X.</p>
+                        <p class="text-[10px] opacity-40 font-light leading-relaxed">Articles, blogs, and community on X.</p>
                     </div>
                 </a>
 
-                <a href="https://www.patreon.com/c/HistoricPictures" target="_blank" class="glass-card p-12 flex flex-col items-center gap-6 group home-pillar">
+                <a href="https://www.patreon.com/c/HistoricPictures" target="_blank" class="glass-card p-10 flex flex-col items-center gap-6 group home-pillar">
                     <svg class="w-10 h-10 pillar-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M22.957 7.21c-.004-3.078-2.584-5.51-5.625-5.51s-5.612 2.464-5.612 5.51 2.571 5.51 5.612 5.51 5.629-2.431 5.625-5.51zM2.053 2.147v19.706h4.235V2.147H2.053z"/></svg>
                     <div class="space-y-3 text-center">
-                        <h3 class="text-[13px] md:text-sm tracking-[0.5em] uppercase text-white font-serif">El Dorado</h3>
-                        <p class="text-[20px] opacity-40 font-light leading-relaxed">Exclusive expanded archives on Patreon.</p>
+                        <h3 class="text-[13px] md:text-sm tracking-[0.5em] uppercase text-white font-serif">The Vault</h3>
+                        <p class="text-[10px] opacity-40 font-light leading-relaxed">Exclusive expanded archives on Patreon.</p>
                     </div>
                 </a>
             </div>
@@ -181,7 +181,7 @@
                     <p>Historic Pictures exists to close that gap.</p>
                     <p>We use AI strictly as a production tool, not a substitute for thought, taste, or authorship. Our focus is on historically grounded narrative films—stories built from research, sources, and cultural memory, treated with respect and cinematic intent. This isn’t about speed or novelty; it’s about expanding what a small, independent team can realistically produce.</p>
                     <p>This is also a community. Historians, writers, artists, technologists, and curious obsessives collaborate openly—sharing sources, debating interpretations, breaking down scenes, and improving projects iteratively. Serious feedback is not just welcomed—it’s essential.</p>
-                    <p>Our commitment is transparency. We’ll acknowledge mistakes. We’ll correct them when warranted. We’ll justify creative decisions when they’re intentional. Our goal is to be historically grounded and source-informed, not dogmatic.</p>
+                    <p>Our commitment is transparency. We’ll acknowledge mistakes. We’ll correct them when warranted. We aim to be historically grounded and source-informed, not dogmatic.</p>
                     <p>Long term, the aim is simple: build a sustainable, independent studio and ecosystem where historically serious films can be made, refined, and eventually scaled—without gatekeepers, without ideological capture, and without pretending this is easy.</p>
                 </div>
             </div>
@@ -229,7 +229,7 @@
                 </div>
             </details>
 
-            <!-- Join Our Community: Moved here after Founding Thesis -->
+            <!-- Join Our Community: Immediately after Founding Thesis -->
             <div class="mt-20 text-center">
                 <h4 class="text-2xl md:text-3xl italic mb-6 uppercase tracking-widest">JOIN OUR COMMUNITY</h4>
                 <p class="text-base opacity-60 font-light mb-10 max-w-2xl mx-auto italic leading-relaxed">
@@ -242,15 +242,15 @@
         </div>
     </section>
 
-    <!-- Break: Cinematic Production Still (Moved down 30px via mt-[30px]) -->
-    <div class="w-full h-[60vh] img-container border-y border-white/5 mt-[60px]">
+    <!-- Break: Cinematic Production Still (Positioned to reveal faces) -->
+    <div class="w-full h-[60vh] img-container break-image border-y border-white/5 mt-[60px]">
         <img src="Generated Image January 27, 2026 - 9_29PM.jpeg" alt="Cinematic Production Still">
     </div>
 
     <!-- Section: Projects -->
     <section id="projects" class="py-32 px-6 bg-[#000000]">
         <div class="max-w-6xl mx-auto">
-            <!-- Projects Heading: Stylized after "About the studio" -->
+            <!-- Projects Heading: Matching Studio header style -->
             <h2 class="text-[10px] tracking-[0.5em] uppercase opacity-30 mb-16 text-center">Projects</h2>
 
             <div class="mb-16">
@@ -312,7 +312,7 @@
 
                 <div class="max-w-3xl text-base md:text-lg leading-relaxed font-light opacity-80 space-y-6 italic">
                     <p>I’ve been a history nerd for as long as I can remember. By the age of 11, films like Braveheart, Gladiator, and Troy had captured my imagination—not because they were perfect, but because they were EPIC. That interest grew through strategy games like Age of Empires, Total War, and Mount & Blade: Bannerlord.</p>
-                    <p>Professionally, I’m an entrepreneur working in SaaS. I’ve raised capital, built a startup, and successfully exited it. I’m used to building things from scratch, releasing fast, working within constraints, and learning by doing.</p>
+                    <p>Professionally, I’m an entrepreneur working in SaaS. I’ve raised capital, built a startup, and successfully exited it. I’m used to building things from scratch, releasing fast, working within constraints, and learning by doing rather than theorizing.</p>
                     <p>Historic Pictures is a natural intersection of those two worlds for me: deep interest in history and storytelling, combined with a builder’s mindset. I’m not coming at this as a filmmaker by trade—I’m coming at it as someone who obsesses over systems, narrative, execution, and getting things made.</p>
                     <p>I also had the opportunity to be an extra in Game of Thrones Season 4 (Episodes 2 and 7). Being on set, watching how large-scale historical fantasy is produced was an incredible experience—and one that stuck with me long after.</p>
                 </div>
