@@ -43,7 +43,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: opacity 0.5s ease;
+            transition: transform 0.5s ease;
         }
 
         .carousel-container { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
@@ -106,7 +106,7 @@
     <!-- Section: Home -->
     <section id="home" class="min-h-screen flex flex-col items-center justify-center px-6 pt-24">
         <div class="max-w-6xl w-full text-center">
-            <div class="w-32 h-32 mx-auto mb-10 img-container rounded-full">
+            <div class="w-64 h-64 mx-auto mb-10 img-container">
                 <img src="Logo4.jpg" alt="Logo" onerror="this.style.display='none'">
             </div>
             <h1 class="text-5xl md:text-7xl mb-4 tracking-[0.3em] font-light uppercase">Historic Pictures</h1>
@@ -115,26 +115,26 @@
             <div class="fine-line mb-20"></div>
 
             <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-16">
-                <a href="https://www.youtube.com/@historicpictures-ai" target="_blank" class="glass-card p-12 flex flex-col items-center gap-6 group home-pillar">
+                <a href="https://www.youtube.com/@historicpictures-ai" target="_blank" class="glass-card p-10 flex flex-col items-center gap-6 group home-pillar">
                     <svg class="w-10 h-10 pillar-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
                     <div class="space-y-3 text-center">
-                        <h3 class="text-lg md:text-xl tracking-[0.5em] uppercase text-white font-serif">The Reveal</h3>
+                        <h3 class="text-sm md:text-base tracking-[0.5em] uppercase text-white font-serif">The Reveal</h3>
                         <p class="text-[10px] opacity-40 font-light leading-relaxed">Cinematic releases exclusively on YouTube.</p>
                     </div>
                 </a>
                 
-                <a href="https://x.com/historic_ai_pix" target="_blank" class="glass-card p-12 flex flex-col items-center gap-6 group home-pillar">
+                <a href="https://x.com/historic_ai_pix" target="_blank" class="glass-card p-10 flex flex-col items-center gap-6 group home-pillar">
                     <svg class="w-10 h-10 pillar-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                     <div class="space-y-3 text-center">
-                        <h3 class="text-lg md:text-xl tracking-[0.5em] uppercase text-white font-serif">The Discourse</h3>
+                        <h3 class="text-sm md:text-base tracking-[0.5em] uppercase text-white font-serif">The Discourse</h3>
                         <p class="text-[10px] opacity-40 font-light leading-relaxed">Articles, blogs, and community on X.</p>
                     </div>
                 </a>
 
-                <a href="https://www.patreon.com/c/HistoricPictures" target="_blank" class="glass-card p-12 flex flex-col items-center gap-6 group home-pillar">
+                <a href="https://www.patreon.com/c/HistoricPictures" target="_blank" class="glass-card p-10 flex flex-col items-center gap-6 group home-pillar">
                     <svg class="w-10 h-10 pillar-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M22.957 7.21c-.004-3.078-2.584-5.51-5.625-5.51s-5.612 2.464-5.612 5.51 2.571 5.51 5.612 5.51 5.629-2.431 5.625-5.51zM2.053 2.147v19.706h4.235V2.147H2.053z"/></svg>
                     <div class="space-y-3 text-center">
-                        <h3 class="text-lg md:text-xl tracking-[0.5em] uppercase text-white font-serif">The Vault</h3>
+                        <h3 class="text-sm md:text-base tracking-[0.5em] uppercase text-white font-serif">The Vault</h3>
                         <p class="text-[10px] opacity-40 font-light leading-relaxed">Exclusive expanded archives on Patreon.</p>
                     </div>
                 </a>
@@ -162,9 +162,9 @@
             <div class="text-center">
                 <h2 class="text-[10px] tracking-[0.5em] uppercase opacity-30 mb-16">About the Studio</h2>
                 
-                <!-- Graphic: Generated Image (Varangian replacement) -->
+                <!-- Graphic: Full Cinematic Still -->
                 <div class="w-full aspect-[21/9] img-container mb-16">
-                    <img src="Generated Image January 27, 2026 - 9_29PM.jpeg" alt="Varangian Graphic">
+                    <img src="Gemini_Generated_Image_ed7rvded7rvded7r.png" alt="Historical AI Still">
                 </div>
 
                 <div class="text-xl md:text-2xl leading-relaxed font-light opacity-90 space-y-8 italic text-left">
@@ -172,14 +172,9 @@
                     <p>Cinema is one of the most powerful tools humans have ever created for preserving memory, myth, and meaning. Yet historical storytelling today is constrained by centralized production, ideological incentives, and economic inefficiency. The result is a widening gap between audiences who crave grounded, serious historical drama—and an industry increasingly unable or unwilling to produce it.</p>
                     <p>Historic Pictures exists to close that gap.</p>
                     <p>We use AI strictly as a production tool, not a substitute for thought, taste, or authorship. Our focus is on historically grounded narrative films—stories built from research, sources, and cultural memory, treated with respect and cinematic intent. This isn’t about speed or novelty; it’s about expanding what a small, independent team can realistically produce.</p>
-                    <p>This is also a community. Historians, writers, artists, technologists, and curious obsessives collaborate openly—sharing sources, debating interpretations, breaking down scenes, and improving projects iteratively. Serious feedback is not just welcomed—it’s essential. We actively invite critique grounded in sources, logic, and craft, and we use it to refine future versions.</p>
-                    <p>We’re not naïve about history.</p>
-                    <p>History is not a single, immutable truth. It is a synthesis of archaeology, written records, testimony, myth, bias, and interpretation. Physical evidence carries weight. Written sources conflict and must be interrogated. Mythology often reveals cultural and psychological truths even when literal accuracy breaks down. None of us were there.</p>
-                    <p>Because of that, perfect historical accuracy is unattainable—and anyone claiming otherwise is lying. These are narrative films, not documentaries. Disagreement is inevitable, and we expect it.</p>
-                    <p>Our commitment is transparency. We’ll acknowledge mistakes. We’ll correct them when warranted. We’ll justify creative decisions when they’re intentional. And sometimes, we’ll choose cinematic clarity or narrative cohesion over strict precision—openly and honestly. Our goal is to be historically grounded and source-informed, not dogmatic.</p>
-                    <p>Some projects will get things right. Some will fall short. All of them will be deliberate—and improved through feedback.</p>
+                    <p>This is also a community. Historians, writers, artists, technologists, and curious obsessives collaborate openly—sharing sources, debating interpretations, breaking down scenes, and improving projects iteratively. Serious feedback is not just welcomed—it’s essential.</p>
+                    <p>Our commitment is transparency. We’ll acknowledge mistakes. We’ll correct them when warranted. We’ll justify creative decisions when they’re intentional. Our goal is to be historically grounded and source-informed, not dogmatic.</p>
                     <p>Long term, the aim is simple: build a sustainable, independent studio and ecosystem where historically serious films can be made, refined, and eventually scaled—without gatekeepers, without ideological capture, and without pretending this is easy.</p>
-                    <p>If you care about history, cinema, and what becomes possible when AI is used with intent rather than ideology, you’re in the right place.</p>
                 </div>
             </div>
 
@@ -218,21 +213,19 @@
                     <span class="text-xs opacity-30 group-open:rotate-180 transition-transform">↓</span>
                 </summary>
                 <div class="p-12 pt-0 text-base md:text-lg font-light opacity-70 space-y-8 leading-relaxed italic border-t border-white/5 mt-[-1px]">
-                    <p>Modern cinema is controlled by a small Hollywood production elite and the ideologies they choose to enforce. In the 80s and 90s it was simple propaganda—Russians bad, America saves the world. Today it’s a different orthodoxy, but the mechanism is the same. A handful of people decide what stories are acceptable, what values must be signaled, and what masculinity, heroism, or morality looks like. If they decide Pedro Pascal is the approved template, then he’s everywhere. Not because it serves the story—but because power says so.</p>
+                    <p>Modern cinema is controlled by a small Hollywood production elite and the ideologies they choose to enforce. Today it’s a different orthodoxy, but the mechanism is the same. A handful of people decide what stories are acceptable, what values must be signaled, and what masculinity, heroism, or morality looks like.</p>
                     <p>This system has always been corrupt. Gatekeepers control access, money, and careers, and history shows exactly how that power gets abused. Media has been a propaganda tool for too long, and the results are obvious: hollow “message-first” storytelling, historically incoherent casting, and endless rewrites of the past to fit modern political tastes. Why invent when reality is already richer? Why distort history when the truth is far more compelling?</p>
-                    <p>We love timeless historical films—Gladiator, Troy, Kingdom of Heaven, Alexander, Braveheart, The Northman, The King, Apocalypto, The Last Samurai, Lawrence of Arabia. None of them are perfect (looking at you, Braveheart), but they try. They take history seriously. Hollywood doesn’t make films like this anymore. European men are no longer allowed to be mythic heroes—only oppressors. In the name of “unity,” Hollywood has actually deepened division, reducing history to quota-driven spectacle.</p>
-                    <p>Casting Achilles or Cleopatra as black people isn’t progressive—it’s lazy and insulting. It implies only European stories are worth telling, while everyone else must be awkwardly inserted into them. That’s the real insult. There are countless real African, Middle Eastern, Asian, and Indigenous heroes whose stories have never been told on screen. At Historic Pictures, we intend to tell those stories too—rooted in historical reality.</p>
-                    <p>AI changes everything. AI will strip power from the gatekeepers and democratize filmmaking. The platforms will matter more than the studios. There will be a flood of AI slop—most of it terrible—but buried within it will be exceptional work. Our goal is to push the medium to its limits: realism, historical grounding, cinematic quality, and atmosphere. Every shot deliberate. Every detail researched. Layers of reference, texture, and meaning—carrying the weight of centuries.</p>
-                    <p>We take a historically grounded, source-informed approach wherever possible. When the medium demands compromise—condensed timelines, merged characters, reordered events—those decisions are made deliberately and transparently. This is not a documentary, but it is serious about the past.</p>
-                    <p>What actually happened is more powerful than what’s imagined. Fiction is easy—everyone has an imagination. Reality is harder, stranger, and infinitely more compelling. Real people lived, fought, believed, betrayed, prayed, and died. They were as real as the air you're breathing right now. Truth doesn’t need invention—it demands respect.</p>
+                    <p>Casting Achilles or Cleopatra as black people isn’t progressive—it’s lazy and insulting. It implies only European stories are worth telling, while everyone else must be awkwardly inserted into them. There are countless real African, Middle Eastern, Asian, and Indigenous heroes whose stories have never been told on screen. At Historic Pictures, we intend to tell those stories too—rooted in historical reality.</p>
+                    <p>AI changes everything. AI will strip power from the gatekeepers and democratize filmmaking. Our goal is to push the medium to its limits: realism, historical grounding, cinematic quality, and atmosphere. Every shot deliberate. Every detail researched. Layers of reference, texture, and meaning—carrying the weight of centuries.</p>
+                    <p>What actually happened is more powerful than what’s imagined. Fiction is easy—everyone has an imagination. Reality is harder, stranger, and infinitely more compelling. Real people lived, fought, believed, betrayed, prayed, and died. Truth doesn’t need invention—it demands respect.</p>
                 </div>
             </details>
         </div>
     </section>
 
-    <!-- Break: Gemini Generated Image (CastleThunder replacement) -->
+    <!-- Break: Cinematic Still -->
     <div class="w-full h-[60vh] img-container border-y border-white/5">
-        <img src="Gemini_Generated_Image_ed7rvded7rvded7r.png" alt="Castle Thunder Epic Graphic">
+        <img src="Generated Image January 27, 2026 - 9_29PM.jpeg" alt="Cinematic Production Still">
     </div>
 
     <!-- Section: Projects -->
@@ -296,17 +289,17 @@
                 </div>
 
                 <div class="max-w-3xl text-base md:text-lg leading-relaxed font-light opacity-80 space-y-6 italic">
-                    <p>I’ve been a history nerd for as long as I can remember. By the age of 11, films like Braveheart, Gladiator, and Troy had captured my imagination—not because they were perfect, but because they were EPIC. That interest grew through strategy games like Age of Empires, Total War, and Mount & Blade: Bannerlord, where I spent countless hours digging into factions, timelines, and historical what-ifs. I also built custom narrative-driven Age of Empires campaigns back in the day, which probably says everything you need to know.</p>
-                    <p>Professionally, I’m an entrepreneur working in SaaS. I’ve raised capital, built a startup, and successfully exited it. I’m used to building things from scratch, releasing fast, working within constraints, and learning by doing rather than theorizing.</p>
-                    <p>Historic Pictures is a natural intersection of those two worlds for me: deep interest in history and storytelling, combined with a builder’s mindset. I’m not coming at this as a filmmaker by trade (though, for what it's worth, I've won awards in highschool for my productions and briefly studied Screen Arts at university before dropping out to chase money instead of passion)—I’m coming at it as someone who obsesses over systems, narrative, execution, and getting things made.</p>
-                    <p>I also had the opportunity to be an extra in Game of Thrones Season 4 (Episodes 2 and 7). Being on set, watching how large-scale historical fantasy is produced was an incredible experience—and one that stuck with me long after.</p>
+                    <p>I’ve been a history nerd for as long as I can remember. By the age of 11, films like Braveheart, Gladiator, and Troy had captured my imagination—not because they were perfect, but because they were EPIC. That interest grew through strategy games like Age of Empires, Total War, and Mount & Blade: Bannerlord.</p>
+                    <p>Professionally, I’m an entrepreneur working in SaaS. I’ve raised capital, built a startup, and successfully exited it. I’m used to building things from scratch, releasing fast, working within constraints, and learning by doing.</p>
+                    <p>Historic Pictures is a natural intersection of those two worlds for me: deep interest in history and storytelling, combined with a builder’s mindset. I’m coming at it as someone who obsesses over systems, narrative, execution, and getting things made.</p>
+                    <p>I also had the opportunity to be an extra in Game of Thrones Season 4 (Episodes 2 and 7). Watching how large-scale historical fantasy is produced was an incredible experience—and one that stuck with me long after.</p>
                 </div>
             </div>
 
             <div class="mt-32 p-16 glass-card text-center border border-white/5">
                 <h4 class="text-4xl italic mb-6 uppercase tracking-widest">JOIN THE VANGUARD</h4>
-                <p class="text-base opacity-60 font-light mb-10 max-w-2xl mx-auto">We are building a community of historians, writers, artists, and technologists looking to bypass the gatekeepers. If you have the obsession, get in touch.</p>
-                <a href="#contact" class="px-12 py-5 border border-white/20 text-[10px] tracking-[0.5em] uppercase hover:bg-white hover:text-black transition inline-block font-sans">Contact Studio</a>
+                <p class="text-base opacity-60 font-light mb-10 max-w-2xl mx-auto">We are building a community of historians, writers, artists, and technologists looking to bypass the gatekeepers. If you have the obsession, join our community.</p>
+                <a href="https://x.com/i/communities/2015254138607776083" target="_blank" class="px-12 py-5 border border-white/20 text-[10px] tracking-[0.5em] uppercase hover:bg-white hover:text-black transition inline-block font-sans">Join X Community</a>
             </div>
         </div>
     </section>
@@ -315,22 +308,14 @@
     <section id="contact" class="py-32 px-6 bg-[#000000]">
         <div class="max-w-2xl mx-auto text-center">
             <h2 class="text-4xl italic mb-6 uppercase tracking-widest">DIRECT INQUIRIES</h2>
-            <a href="mailto:historic.pictures.ai@gmail.com" class="text-sm uppercase tracking-[0.4em] opacity-40 hover:opacity-100 transition font-sans">historic.pictures.ai@gmail.com</a>
-            
-            <form action="https://formspree.io/f/YOUR_ID" method="POST" class="mt-20 space-y-10 text-left">
-                <div class="grid md:grid-cols-2 gap-10 font-sans">
-                    <input type="text" placeholder="NAME" class="bg-transparent border-b border-white/10 py-4 w-full focus:outline-none focus:border-white transition text-[10px] tracking-widest uppercase">
-                    <input type="email" placeholder="EMAIL" class="bg-transparent border-b border-white/10 py-4 w-full focus:outline-none focus:border-white transition text-[10px] tracking-widest uppercase">
-                </div>
-                <textarea placeholder="MESSAGE" rows="4" class="bg-transparent border-b border-white/10 py-4 w-full focus:outline-none focus:border-white transition text-[10px] tracking-widest uppercase font-sans"></textarea>
-                <button class="w-full py-6 glass-card text-[10px] tracking-[0.6em] uppercase hover:bg-white hover:text-black transition duration-700 font-sans">Submit Transmission</button>
-            </form>
+            <p class="text-xs font-light opacity-40 mb-10 font-sans tracking-widest">For business, collaboration, or press inquiries.</p>
+            <a href="mailto:historic.pictures.ai@gmail.com" class="text-xl md:text-2xl uppercase tracking-[0.3em] hover:opacity-50 transition border-b border-white/10 pb-4 inline-block">historic.pictures.ai@gmail.com</a>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="py-24 px-6 text-center border-t border-white/5">
-        <p class="text-[10px] tracking-[1em] uppercase opacity-20 font-sans tracking-[1em]">Historic Pictures</p>
+        <p class="text-[10px] tracking-[1em] uppercase opacity-20 font-sans">Historic Pictures</p>
     </footer>
 
     <script>
