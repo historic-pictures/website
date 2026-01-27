@@ -36,7 +36,6 @@
         
         .img-container { 
             background: #0a0a0a; 
-            border: 1px solid rgba(255,255,255,0.05); 
             overflow: hidden; 
             position: relative; 
         }
@@ -44,10 +43,8 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.8;
             transition: opacity 0.5s ease;
         }
-        .img-container:hover img { opacity: 1; }
 
         .carousel-container { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
         .carousel-track { display: flex; transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
@@ -80,14 +77,19 @@
             width: 100%;
             height: 100%;
         }
+
+        /* Nav styling to prevent text overlap */
+        nav {
+            background: linear-gradient(to bottom, #000 70%, transparent 100%);
+        }
     </style>
 </head>
 <body class="selection:bg-white selection:text-black">
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 px-6 py-8 flex justify-between items-center mix-blend-difference">
+    <nav class="fixed w-full z-50 px-6 py-6 flex justify-between items-center">
         <div class="flex items-center gap-4">
-            <div class="w-8 h-8 img-container border-white/20">
+            <div class="w-10 h-10 img-container">
                 <img src="Logo4.jpg" alt="Logo" onerror="this.style.display='none'">
             </div>
             <div class="text-lg tracking-[0.4em] font-light uppercase subheading">Historic Pictures</div>
@@ -104,7 +106,7 @@
     <!-- Section: Home -->
     <section id="home" class="min-h-screen flex flex-col items-center justify-center px-6 pt-24">
         <div class="max-w-6xl w-full text-center">
-            <div class="w-16 h-16 mx-auto mb-10 img-container rounded-full border-white/10">
+            <div class="w-32 h-32 mx-auto mb-10 img-container rounded-full">
                 <img src="Logo4.jpg" alt="Logo" onerror="this.style.display='none'">
             </div>
             <h1 class="text-5xl md:text-7xl mb-4 tracking-[0.3em] font-light uppercase">Historic Pictures</h1>
@@ -116,24 +118,24 @@
                 <a href="https://www.youtube.com/@historicpictures-ai" target="_blank" class="glass-card p-12 flex flex-col items-center gap-6 group home-pillar">
                     <svg class="w-10 h-10 pillar-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
                     <div class="space-y-3 text-center">
-                        <h3 class="text-xl md:text-3xl tracking-[0.5em] uppercase text-white font-serif">The Reveal</h3>
-                        <p class="text-xs opacity-40 font-light leading-relaxed">Cinematic releases exclusively on YouTube.</p>
+                        <h3 class="text-lg md:text-xl tracking-[0.5em] uppercase text-white font-serif">The Reveal</h3>
+                        <p class="text-[10px] opacity-40 font-light leading-relaxed">Cinematic releases exclusively on YouTube.</p>
                     </div>
                 </a>
                 
                 <a href="https://x.com/historic_ai_pix" target="_blank" class="glass-card p-12 flex flex-col items-center gap-6 group home-pillar">
                     <svg class="w-10 h-10 pillar-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                     <div class="space-y-3 text-center">
-                        <h3 class="text-xl md:text-3xl tracking-[0.5em] uppercase text-white font-serif">The Discourse</h3>
-                        <p class="text-xs opacity-40 font-light leading-relaxed">Articles, blogs, and community on X.</p>
+                        <h3 class="text-lg md:text-xl tracking-[0.5em] uppercase text-white font-serif">The Discourse</h3>
+                        <p class="text-[10px] opacity-40 font-light leading-relaxed">Articles, blogs, and community on X.</p>
                     </div>
                 </a>
 
                 <a href="https://www.patreon.com/c/HistoricPictures" target="_blank" class="glass-card p-12 flex flex-col items-center gap-6 group home-pillar">
                     <svg class="w-10 h-10 pillar-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M22.957 7.21c-.004-3.078-2.584-5.51-5.625-5.51s-5.612 2.464-5.612 5.51 2.571 5.51 5.612 5.51 5.629-2.431 5.625-5.51zM2.053 2.147v19.706h4.235V2.147H2.053z"/></svg>
                     <div class="space-y-3 text-center">
-                        <h3 class="text-xl md:text-3xl tracking-[0.5em] uppercase text-white font-serif">The Vault</h3>
-                        <p class="text-xs opacity-40 font-light leading-relaxed">Exclusive expanded archives on Patreon.</p>
+                        <h3 class="text-lg md:text-xl tracking-[0.5em] uppercase text-white font-serif">The Vault</h3>
+                        <p class="text-[10px] opacity-40 font-light leading-relaxed">Exclusive expanded archives on Patreon.</p>
                     </div>
                 </a>
             </div>
@@ -161,7 +163,7 @@
                 <h2 class="text-[10px] tracking-[0.5em] uppercase opacity-30 mb-16">About the Studio</h2>
                 
                 <!-- Graphic: Generated Image (Varangian replacement) -->
-                <div class="w-full aspect-[21/9] img-container mb-16 grayscale">
+                <div class="w-full aspect-[21/9] img-container mb-16">
                     <img src="Generated Image January 27, 2026 - 9_29PM.jpeg" alt="Varangian Graphic">
                 </div>
 
@@ -229,7 +231,7 @@
     </section>
 
     <!-- Break: Gemini Generated Image (CastleThunder replacement) -->
-    <div class="w-full h-[60vh] img-container border-y border-white/5 grayscale contrast-125">
+    <div class="w-full h-[60vh] img-container border-y border-white/5">
         <img src="Gemini_Generated_Image_ed7rvded7rvded7r.png" alt="Castle Thunder Epic Graphic">
     </div>
 
@@ -242,7 +244,7 @@
             </div>
 
             <!-- YouTube Embed -->
-            <div class="video-container mb-20 border border-white/10 grayscale">
+            <div class="video-container mb-20 border border-white/10">
                 <iframe src="https://www.youtube.com/embed/NYYJmk7oOoY" 
                         title="Battle of Kosovo Proof of Concept" 
                         frameborder="0" 
@@ -280,7 +282,7 @@
                 </div>
 
                 <!-- Team Carousel -->
-                <div class="carousel-container w-full grayscale contrast-110">
+                <div class="carousel-container w-full">
                     <div class="carousel-track" id="teamTrack">
                         <div class="team-carousel-item img-container"><img src="image1.png" alt="Danilo GOT 1"></div>
                         <div class="team-carousel-item img-container"><img src="image2.png" alt="Danilo GOT 2"></div>
