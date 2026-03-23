@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-67R50YEDCG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-67R50YEDCG');
+    </script>
+    
     <!-- TAB NAME -->
     <title>Historic Pictures | AI Historical Cinema</title>
     
@@ -250,36 +260,47 @@
     <!-- Section: Projects -->
     <section id="projects" class="py-32 px-6 bg-[#000000]">
         <div class="max-w-6xl mx-auto">
-            <!-- Projects Heading: Matching Studio header style -->
             <h2 class="text-[10px] tracking-[0.5em] uppercase opacity-30 mb-16 text-center">Projects</h2>
 
-            <div class="mb-16">
-                <h2 class="text-4xl md:text-6xl italic mb-4 uppercase tracking-widest">BATTLE OF KOSOVO</h2>
-                <p class="text-[10px] tracking-[0.4em] uppercase opacity-40 font-sans">FEATURED PROJECT / V1</p>
-            </div>
+            <!-- Project 1: Kosovo -->
+            <div class="mb-32">
+                <div class="mb-16">
+                    <h2 class="text-4xl md:text-6xl italic mb-4 uppercase tracking-widest">THE BATTLE OF KOSOVO</h2>
+                    <p class="text-[10px] tracking-[0.4em] uppercase opacity-40 font-sans">FEATURED PROJECT / V1</p>
+                </div>
 
-            <!-- YouTube Embed -->
-            <div class="video-container mb-20 border border-white/10">
-                <iframe src="https://www.youtube.com/embed/NYYJmk7oOoY" 
-                        title="Battle of Kosovo Proof of Concept" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                        allowfullscreen></iframe>
-            </div>
+                <div class="video-container mb-12 border border-white/10">
+                    <iframe src="https://www.youtube.com/embed/NYYJmk7oOoY" 
+                            title="The Battle of Kosovo Proof of Concept" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen></iframe>
+                </div>
 
-            <div class="grid lg:grid-cols-3 gap-16 text-base font-light leading-relaxed opacity-80">
-                <div class="lg:col-span-2 space-y-6 italic">
+                <div class="max-w-4xl text-base font-light leading-relaxed opacity-80 italic space-y-6">
                     <p>The Battle of Kosovo project is an AI-assisted cinematic proof of concept exploring how historically grounded narratives can be told outside the traditional studio system. It is a narrative film project, informed by historical sources, epic poetry, and visual tradition.</p>
                     <p>Feedback — both historical and cinematic — is part of the process, and future versions will refine elements based on what works and what doesn’t.</p>
                 </div>
-                <div class="glass-card p-10 space-y-8">
-                    <h4 class="text-[10px] opacity-30 font-sans">EXPANSIONS</h4>
-                    <ul class="text-xs space-y-4 opacity-50 uppercase tracking-[0.2em] font-sans">
-                        <li>• V2 Expanded Trailer</li>
-                        <li>• Character Montages</li>
-                        <li>• Pivotal Scenes</li>
-                        <li>• Feature Film</li>
-                    </ul>
+            </div>
+
+            <!-- Project 2: Vlad Dracula -->
+            <div class="mb-16">
+                <div class="mb-16">
+                    <h2 class="text-4xl md:text-6xl italic mb-4 uppercase tracking-widest">VLAD DRACULA</h2>
+                    <p class="text-[10px] tracking-[0.4em] uppercase opacity-40 font-sans">CONCEPT TRAILER / V1</p>
+                </div>
+
+                <div class="video-container mb-12 border border-white/10">
+                    <iframe src="https://www.youtube.com/embed/nW6eITc_phs" 
+                            title="Vlad Dracula AI Concept Trailer" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen></iframe>
+                </div>
+
+                <div class="max-w-4xl text-base font-light leading-relaxed opacity-80 italic space-y-6">
+                    <p>An AI-concept trailer for Vlad III Dracula, also known as the Impaler. This project carries historical weight in every shot, from the characters' facial likenesses to reconstructions of Târgoviște castle and courtroom interiors based on archaeological evidence.</p>
+                    <p>The visual language incorporates authentic heraldic symbols of the Drăculești, Basarab, and Corvinus families, aiming to bridge the gap between historical record and cinematic imagination. Every detail serves to ground the legendary figure in his true 15th-century Wallachian context.</p>
                 </div>
             </div>
         </div>
@@ -359,6 +380,7 @@
 
         function moveCarousel(id, dir) {
             const track = document.getElementById(id);
+            if (!track) return;
             const items = track.querySelectorAll(':scope > div');
             const totalItems = items.length;
             carouselStates[id] = (carouselStates[id] + dir + totalItems) % totalItems;
