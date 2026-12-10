@@ -1,431 +1,776 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-67R50YEDCG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Historic Pictures | Historically accurate AI drama</title>
+<meta name="description" content="Historic Pictures makes historical series, docudrama and recreations, researched from the sources, on our own production system. An AI Film Crew company.">
+<meta property="og:title" content="Historic Pictures | Historically accurate AI drama">
+<meta property="og:description" content="Historical series, docudrama and recreations, researched from the sources. An AI Film Crew company.">
+<meta property="og:image" content="https://historic.pictures/assets/media/hero-reel-poster.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/img/hands.png">
+<link rel="canonical" href="https://historic.pictures/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- Google tag (same property as the old historic.pictures page) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-67R50YEDCG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-67R50YEDCG');</script>
+<style>
+/* Draft 3 (10 Dec): the old historic.pictures look, black, light Cormorant, wide-spaced capitals, fine rules,
+   with more picture, less text, line icons, the studio site's autoplay scene and press carousel. */
+:root{--bg:#000;--bg2:#070707;--fg:#fff;--soft:rgba(255,255,255,.74);--mute:rgba(255,255,255,.52);--dim:rgba(255,255,255,.32);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);
+  --gold:#c9a96a;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--wrap:1200px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--fg);font-family:var(--serif);font-weight:300;font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+section{padding:110px 0}
+.fine{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);border:0}
+h2,h3,.btn,.k{text-transform:uppercase;font-style:normal;font-weight:300}
+h2{font-size:clamp(28px,3.8vw,46px);letter-spacing:.2em;line-height:1.2;margin-top:16px}
+h2 em{font-style:italic;text-transform:none;letter-spacing:.02em;color:var(--gold)}
+h3{font-size:clamp(17px,1.5vw,20px);letter-spacing:.2em;line-height:1.3}
+.k{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.34em;color:var(--mute)}
+.head{text-align:center;max-width:780px;margin:0 auto}
+.head .lede{color:var(--soft);font-style:italic;font-size:clamp(19px,1.8vw,22px);margin-top:20px}
+.num{font-family:var(--sans);font-size:10.5px;letter-spacing:.38em;color:var(--gold);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border:1px solid var(--line2);font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-decoration:none;transition:all .5s cubic-bezier(.16,1,.3,1);background:rgba(255,255,255,.02)}
+.btn:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.06)}
+.btn.solid{background:#fff;color:#000;border-color:#fff;font-weight:500}
+.btn.solid:hover{background:rgba(255,255,255,.85)}
+.btn svg{width:14px;height:14px}
+.ico{width:26px;height:26px;fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.glass{background:rgba(255,255,255,.02);border:1px solid var(--line);transition:all .5s cubic-bezier(.16,1,.3,1)}
+.glass:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.04)}
 
-      gtag('config', 'G-67R50YEDCG');
-    </script>
-    
-    <!-- TAB NAME -->
-    <title>Historic Pictures | AI Historical Cinema</title>
-    
-    <!-- TAB LOGO (FAVICON) -->
-    <link rel="icon" type="image/x-icon" href="Logo4.jpg">
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:linear-gradient(to bottom,#000 60%,transparent)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:none;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:15px;letter-spacing:.32em;text-transform:uppercase}
+.brand img{height:14px;width:auto}
+@media(max-width:500px){.brand{font-size:12px;letter-spacing:.22em;white-space:nowrap}}
+.nav ul{display:flex;gap:30px;list-style:none}
+.nav ul a{font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--soft);transition:color .3s}
+.nav ul a:hover{color:#fff}
+.burger{display:none;background:none;border:0;color:#fff;width:40px;height:40px;cursor:pointer}
+.burger span{display:block;height:1px;background:currentColor;margin:7px 8px}
+@media(max-width:900px){.nav ul{position:fixed;inset:64px 0 auto;flex-direction:column;gap:0;background:#000;border-bottom:1px solid var(--line);padding:6px 26px 18px;display:none}.nav ul.open{display:flex}.nav ul a{display:block;padding:14px 0;font-size:11px}.burger{display:block}}
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
-    <style>
-        :root { --primary: #000000; --secondary: #ffffff; }
-        
-        body { 
-            background-color: var(--primary); 
-            color: var(--secondary); 
-            font-family: 'Cormorant Garamond', serif; 
-            scroll-behavior: smooth;
-            font-weight: 300;
-        }
-        
-        /* All subheadings: ALL CAPS, NO ITALIC */
-        h2, h3, h4, h5, summary, .subheading { 
-            font-weight: 300; 
-            font-style: normal !important; 
-            text-transform: uppercase !important;
-            letter-spacing: 0.3em;
-        }
-        
-        .fine-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); }
-        
-        .glass-card { 
-            background: rgba(255, 255, 255, 0.02); 
-            border: 1px solid rgba(255, 255, 255, 0.08); 
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); 
-        }
-        .glass-card:hover { border-color: rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.05); }
-        
-        .img-container { 
-            background: #0a0a0a; 
-            overflow: hidden; 
-            position: relative; 
-        }
-        .img-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:110px 0 60px}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.2) 0%,rgba(0,0,0,.7) 72%),linear-gradient(180deg,#000 0%,transparent 18%,transparent 72%,#000 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .hands{width:min(150px,36vw);margin:0 auto 26px}
+.hero .word{font-size:clamp(30px,6.4vw,76px);letter-spacing:.24em;line-height:1.1;margin-right:-.24em;text-transform:uppercase}
+.hero .sub{font-family:var(--sans);font-size:10px;letter-spacing:.5em;color:var(--mute);margin-top:12px;text-transform:uppercase}
+.hero .fine{width:min(520px,80%);margin:30px auto}
+.hero h1{font-weight:300;font-style:italic;font-size:clamp(28px,3.6vw,44px);line-height:1.2}
+.hero .lede{color:var(--soft);max-width:54ch;margin:16px auto 0;font-size:clamp(18px,1.6vw,21px)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
+.hero .cap{margin-top:30px;font-family:var(--sans);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
 
-        /* Specifically for the break image to see faces */
-        .break-image img {
-            object-position: 50% 20%;
-        }
+/* press carousel (same items and motion as the studio site, plus Prime Video) */
+.pressbar{display:flex;align-items:center;gap:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;background:var(--bg2)}
+.pb-lbl{flex:none;padding-left:max(28px,calc((100vw - var(--wrap))/2 + 28px));font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.pb-track{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pb-track::-webkit-scrollbar{display:none}
+.pb-track>div{display:flex;align-items:center;gap:64px;width:max-content;padding:0 24px}
+.pb-track a{text-decoration:none;white-space:nowrap;line-height:1;display:flex;flex-direction:column;align-items:center}
+.pb-track a img{width:auto;opacity:.85;transition:opacity .25s}
+.pb-track a:hover img,.pb-track a:hover .prime{opacity:1}
+.pb-track a small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+.prime{display:flex;flex-direction:column;align-items:center;font-family:var(--sans);font-weight:500;font-size:21px;letter-spacing:-.01em;color:#fff;opacity:.9;height:28px;justify-content:center}
+.prime svg{width:46px;height:9px;margin-top:-3px}
+@media(max-width:700px){.pressbar{flex-direction:column;align-items:flex-start;gap:12px}.pb-lbl{padding-left:28px}.pb-track{width:100%}}
 
-        .carousel-container { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
-        .carousel-track { display: flex; transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
-        .carousel-item { min-width: 100%; aspect-ratio: 21/9; }
-        .mission-carousel-item { min-width: 100%; padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
-        .team-carousel-item { min-width: 100%; aspect-ratio: 21/9; }
+/* watch: one scene autoplays (like the portfolio and studio site), the rest click to play */
+.yt{display:grid;grid-template-columns:1fr;gap:20px;margin-top:56px}
+@media(min-width:900px){.yt{grid-template-columns:repeat(3,1fr)}.yt .feat{grid-column:1/-1}}
+.yt figure{margin:0}
+.ytf{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;overflow:hidden;border:1px solid var(--line)}
+.ytf button{all:unset;position:absolute;inset:0;cursor:pointer}
+.ytf button img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:opacity .4s,transform .8s}
+.ytf button:hover img{opacity:1;transform:scale(1.02)}
+.ytf .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(0,0,0,.25);backdrop-filter:blur(2px)}
+.ytf .pl::after{content:"";position:absolute;left:28px;top:22px;border-left:18px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.ytf iframe,.ytf video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
+.ytf .snd{position:absolute;inset:14px 14px auto auto;width:auto;height:auto;display:inline-flex;align-items:center;gap:6px;z-index:2;background:rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.4);color:#fff;font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:10px 13px;cursor:pointer}
+.ytf .snd:hover{background:rgba(0,0,0,.9);border-color:var(--gold);color:var(--gold)}
+.yt figcaption{padding:16px 2px 0}
+.yt figcaption h3{margin-top:7px}
+.feat figcaption h3{font-size:clamp(20px,2vw,26px)}
+.tag{display:inline-block;margin-right:6px;font-family:var(--sans);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line2);padding:4px 8px}
+.tag.ai{color:var(--gold);border-color:rgba(201,169,106,.45)}
 
-        .secondary-socials-minimal svg { fill: #444; transition: fill 0.3s ease; }
-        .secondary-socials-minimal svg:hover { fill: #888; }
+/* what we make: picture cards */
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.svc{display:block;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.02);transition:all .5s cubic-bezier(.16,1,.3,1)}
+.svc:hover{border-color:rgba(255,255,255,.3)}
+.svc .th{aspect-ratio:16/10;overflow:hidden}
+.svc .th img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.svc:hover .th img{transform:scale(1.04)}
+.svc .meta{padding:22px 24px 26px}
+.ihead{display:flex;align-items:center;gap:12px}
+.svc h3{margin-top:14px}
+.svc p{color:var(--soft);margin-top:8px;font-size:17px}
+.svc .go{display:inline-block;margin-top:14px;font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line2);padding-bottom:4px}
+@media(max-width:900px){.svcs{grid-template-columns:1fr}}
 
-        .home-pillar:hover .pillar-icon { opacity: 1; transform: translateY(-5px); }
-        .pillar-icon { transition: all 0.5s ease; opacity: 0.4; }
+.ways{display:grid;grid-template-columns:1fr 1.7fr;gap:20px;margin-top:20px}
+.ways .card{padding:34px 32px}
+.ways .card h3{margin-top:16px}
+.ways .card p{color:var(--soft);margin-top:10px;font-size:17.5px}
+.ways .card .btn{margin-top:22px}
+.lv{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.lv li{border-top:1px solid var(--line2);padding-top:14px}
+.lv .m{display:flex;gap:4px}.lv .m u{display:block;width:16px;height:3px;background:var(--line2)}.lv .m u.on{background:var(--gold)}
+.lv b{display:block;font-weight:400;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;margin-top:10px}
+.lv p{font-size:16px!important;margin-top:6px!important}
+@media(max-width:900px){.ways,.lv{grid-template-columns:1fr}}
 
-        details summary::-webkit-details-marker { display:none; }
-        summary { list-style: none; cursor: pointer; outline: none; }
-        
-        .video-container {
-            position: relative;
-            padding-bottom: 42.85%; /* 21:9 Aspect Ratio */
-            height: 0;
-            overflow: hidden;
-            background: #000;
-        }
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
+/* why: a quote band over the film, then four icon tiles */
+.band{position:relative;padding:150px 0;overflow:hidden;text-align:center}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000,transparent 30%,transparent 70%,#000)}
+.band .wrap{position:relative;z-index:2}
+.band blockquote{font-style:italic;font-size:clamp(34px,5vw,64px);line-height:1.1}
+.band p{color:var(--soft);max-width:52ch;margin:18px auto 0;font-size:clamp(18px,1.7vw,21px)}
+.band-city{padding:240px 0}
+.band-city img{opacity:.85;object-position:50% 45%}
+.band-city::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 46% 40% at 50% 50%,rgba(0,0,0,.62),transparent 75%)}
+.band-city::after{background:linear-gradient(180deg,#000,transparent 18%,transparent 82%,#000)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.tile{background:#000;padding:30px 26px 32px}
+.tile h3{font-size:14.5px;letter-spacing:.2em;margin-top:18px}
+.tile p{color:var(--soft);font-size:16.5px;margin-top:8px}
+@media(max-width:980px){.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}}
 
-        nav {
-            background: linear-gradient(to bottom, #000 70%, transparent 100%);
-        }
-    </style>
+/* world: crossfading sheets, scaled numbers, Carthage slider */
+.worldg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.worldg figure{margin:0}
+.stack{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:#777}
+.stack>img,.stack .pair{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:wfade 15s infinite}
+.stack .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#000}
+.stack .pair img{width:100%;height:100%;object-fit:cover}
+.stack>:first-child{opacity:1}
+@keyframes wfade{0%{opacity:0}4%,20%{opacity:1}24%,100%{opacity:0}}
+.worldg figcaption{margin-top:14px;display:flex;gap:12px;align-items:flex-start}
+.worldg figcaption b{display:block;font-weight:300;font-size:16px;letter-spacing:.2em;text-transform:uppercase}
+.worldg figcaption span{color:var(--mute);font-size:16px}
+@media(max-width:900px){.worldg{grid-template-columns:1fr}}
+.scale{margin-top:70px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(201,169,106,.06),transparent)}
+.scale .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;padding:22px 28px;border-bottom:1px solid var(--line)}
+.scale .top h3{font-size:15px}
+.scale .top span{color:var(--mute);font-style:italic;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats div{padding:30px 16px;text-align:center;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats .ico{margin:0 auto 14px}
+.stats b{display:block;font-weight:300;font-size:clamp(42px,5vw,66px);line-height:1}
+.stats span{display:block;margin-top:10px;font-family:var(--sans);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.carthage{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center;margin-top:70px}
+.carthage h3{margin-top:12px}
+.carthage .txt p{color:var(--soft);margin-top:12px}
+.carthage .txt p.src{color:var(--mute);font-style:italic;font-size:16px}
+.ba{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;user-select:none;touch-action:pan-y;cursor:ew-resize;border:1px solid var(--line)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .top{clip-path:inset(0 50% 0 0)}
+.ba .bar{position:absolute;top:0;bottom:0;left:50%;width:1px;background:#fff}
+.ba .bar::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:17px}
+.ba .t{position:absolute;top:10px;font-family:var(--sans);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;background:rgba(0,0,0,.7);padding:5px 9px}
+.ba .t.l{left:10px}.ba .t.r{right:10px}
+.ba-pick{display:flex;gap:8px;margin-top:10px}
+.ba-pick button{flex:1;background:rgba(255,255,255,.02);border:1px solid var(--line);color:var(--mute);padding:9px;font:400 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+.ba-pick button.on{border-color:rgba(255,255,255,.5);color:#fff}
+@media(max-width:900px){.carthage{grid-template-columns:1fr}}
+
+/* crew: icon grid, departments, standard */
+.acc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.acc .tile h3{font-size:14.5px}
+@media(max-width:900px){.acc{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.acc{grid-template-columns:1fr}}
+.depts{margin-top:56px;text-align:center}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:28px;text-align:left;counter-reset:st}
+.flow>li{position:relative;border:1px solid var(--line);padding:22px 20px 18px;display:flex;flex-direction:column}
+.flow>li:not(:last-child)::after{content:"";position:absolute;right:-26px;top:34px;width:18px;height:1px;background:var(--gold,#c9a96a)}
+.flow>li:not(:last-child)::before{content:"";position:absolute;right:-27px;top:30px;border:4px solid transparent;border-left:6px solid var(--gold,#c9a96a);transform:translateX(6px)}
+.flow .st{display:flex;align-items:center;gap:10px}
+.flow .st b{font-weight:400;font-size:22px;color:#fff}
+.flow .st .ico{width:20px;height:20px;color:var(--gold,#c9a96a)}
+.flow ul{list-style:none;margin:16px 0 18px;flex:1}
+.flow ul li{font-family:var(--sans);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);padding:7px 0;border-top:1px solid var(--line)}
+.flow .ok{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold,#c9a96a)}
+.flow .ok::before{content:"\2713\00a0\00a0"}
+.flow-note{margin-top:22px;color:var(--mute);font-style:italic}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr;gap:20px}.flow>li::after,.flow>li::before{display:none}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;max-width:980px;margin:60px auto 0;list-style:none}
+.rules li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);color:var(--soft);font-size:17.5px}
+.rules li .ico{width:20px;height:20px;margin-top:3px}
+.rules li b{font-weight:400;color:#fff}
+@media(max-width:760px){.rules{grid-template-columns:1fr}}
+
+/* studio */
+.pf{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.pf li{padding:32px 28px}
+.pf b{display:block;font-weight:300;font-size:18px;letter-spacing:.2em;text-transform:uppercase;margin-top:18px;line-height:1.3}
+.pf p{color:var(--soft);margin-top:10px;font-size:17px}
+@media(max-width:900px){.pf{grid-template-columns:1fr}}
+.company{text-align:center;margin-top:50px;color:var(--soft)}
+.company a{text-decoration:none;border-bottom:1px solid var(--line2)}
+
+/* contact */
+.contact{text-align:center}
+.contact .mail{display:inline-block;margin-top:30px;font-size:clamp(24px,3.4vw,40px);letter-spacing:.06em;text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:4px}
+.contact .who{color:var(--mute);font-style:italic;max-width:56ch;margin:26px auto 0;font-size:17px}
+.contact .small{font-family:var(--sans);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);margin-top:24px}
+
+footer{padding:50px 0 60px;text-align:center}
+footer .word{font-size:15px;letter-spacing:.4em;text-transform:uppercase}
+footer .co{margin-top:12px;font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+footer .co a{text-decoration:none;color:#fff;border-bottom:1px solid var(--line2)}
+footer nav{display:flex;justify-content:center;gap:26px;margin-top:22px}
+footer nav a{font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--dim)}
+footer nav a:hover{color:#fff}
+
+/* 10 Dec, draft 4 */
+.gal{padding:0 0 110px}
+.gal-track{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gal-track{overflow-x:auto;overflow-y:hidden}
+.gal-track>div{display:flex;gap:14px;width:max-content}
+.gal-track,.pb-track{cursor:grab;user-select:none;-webkit-user-select:none}
+.gal-track.drag,.pb-track.drag{cursor:grabbing}
+.gal-track img,.pb-track img{-webkit-user-drag:none;pointer-events:none}
+@keyframes galscroll{to{transform:translateX(-50%)}}
+.gal figure{margin:0;position:relative}
+.gal img{height:clamp(240px,40vh,440px);width:auto;max-width:none;border:1px solid var(--line)}
+.gal figcaption{position:absolute;left:14px;bottom:12px;font-family:var(--sans);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;background:rgba(0,0,0,.65);padding:5px 9px}
+.gal-track{scrollbar-width:none}.gal-track::-webkit-scrollbar{display:none}
+.ways3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.ways3 .card,.scalecard{padding:32px 30px}
+.ways3 .k{margin-top:18px;color:var(--gold)}
+.ways3 h3{margin-top:10px}
+.ways3 p,.scalecard p{color:var(--soft);margin-top:10px;font-size:17.5px}
+.scalecard{margin-top:20px;display:grid;grid-template-columns:1fr 1.8fr;gap:30px;align-items:start}
+.scalecard .lv{margin-top:0}
+@media(max-width:900px){.ways3,.scalecard{grid-template-columns:1fr}}
+.film{margin:56px 0 0}
+.film video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border:1px solid var(--line)}
+.film figcaption{margin-top:14px;display:flex;gap:12px;align-items:flex-start}
+.film figcaption b{display:block;font-weight:300;font-size:16px;letter-spacing:.2em;text-transform:uppercase}
+.film figcaption span{color:var(--mute);font-size:16px}
+.wb{margin-top:80px}
+.wb-head{text-align:center;max-width:760px;margin:0 auto}
+.wbfilm{margin-top:30px}
+.wb img{width:100%;border:1px solid var(--line)}
+.wb h3{margin-top:12px}
+.wb p{color:var(--soft);margin-top:12px}
+.wb ul{list-style:none;margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px}
+.wb li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);color:var(--soft);font-size:17px}
+.wb li .ico{width:20px;height:20px;margin-top:3px}
+@media(max-width:900px){.wb ul{grid-template-columns:1fr}}
+.pair2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+.pair2 .film{margin:0}
+@media(max-width:900px){.pair2{grid-template-columns:1fr}}
+.finals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.finals figure{margin:0;position:relative;overflow:hidden;border:1px solid var(--line)}
+.finals img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.finals figure:hover img{transform:scale(1.04)}
+.finals figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--sans);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;background:rgba(0,0,0,.65);padding:5px 9px}
+@media(max-width:760px){.finals{grid-template-columns:1fr 1fr}}
+
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-top:60px}
+.proof div{padding:26px 18px;text-align:center;border-right:1px solid var(--line)}
+.proof div:last-child{border-right:0}
+.proof b{display:block;font-weight:300;font-size:clamp(36px,4.4vw,56px);line-height:1;color:#fff}
+.proof span{display:block;margin-top:10px;color:var(--mute);font-size:15.5px;font-style:italic}
+@media(max-width:760px){.proof{grid-template-columns:1fr 1fr}.proof div:nth-child(2){border-right:0}.proof div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.ways-go{text-align:center;margin-top:34px;color:var(--soft);font-style:italic}
+.ways-go .btn{margin-left:14px;font-style:normal}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity 1s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="selection:bg-white selection:text-black">
+<body>
+<!-- Icons: Lucide-style line icons (ISC), as on the studio site. Use <svg class="ico"><use href="#i-NAME"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-clap" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="m17 2-5 5-5-5"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-castle" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l2 1V5l2 1V3h6v3l2-1v3l2-1v14"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.1 6.4 9.9 4.3a2 2 0 0 0-1.8 0L3.6 6.6A1 1 0 0 0 3 7.5v12.4a1 1 0 0 0 1.4.9l3.7-1.9a2 2 0 0 1 1.8 0l4.2 2.1a2 2 0 0 0 1.8 0l4.5-2.3a1 1 0 0 0 .6-.9V5.4a1 1 0 0 0-1.4-.9l-3.7 1.9a2 2 0 0 1-1.8 0zM15 6.8v13.9M9 3.2v13.9"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r=".5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-user-x" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5M22 8l-5 5"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+</svg>
 
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 px-6 py-6 flex justify-between items-center">
-        <div class="flex items-center gap-4">
-            <div class="w-10 h-10 img-container">
-                <img src="Logo4.jpg" alt="Logo" onerror="this.style.display='none'">
-            </div>
-            <div class="text-lg tracking-[0.4em] font-light uppercase subheading">Historic Pictures</div>
-        </div>
-        <div class="hidden lg:flex gap-10 text-[9px] tracking-[0.4em] uppercase font-light font-sans">
-            <a href="#home" class="hover:opacity-40 transition">Home</a>
-            <a href="#about" class="hover:opacity-40 transition">About</a>
-            <a href="#projects" class="hover:opacity-40 transition">Projects</a>
-            <a href="#media" class="hover:opacity-40 transition">Media</a>
-            <a href="#team" class="hover:opacity-40 transition">Team</a>
-            <a href="#contact" class="hover:opacity-40 transition">Contact</a>
-        </div>
-    </nav>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/img/hands.png" alt="">Historic Pictures</a>
+    <ul id="menu">
+      <li><a href="#watch">Watch</a></li>
+      <li><a href="#make">What we make</a></li>
+      <li><a href="#work">Work with us</a></li>
+      <li><a href="#how">How it&rsquo;s made</a></li>
+      <li><a href="#world">The world</a></li>
+      <li><a href="#accuracy">Accuracy</a></li>
+      <li><a href="#studio">The studio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
 
-    <!-- Section: Home -->
-    <section id="home" class="min-h-screen flex flex-col items-center justify-center px-6 pt-24">
-        <div class="max-w-6xl w-full text-center">
-            <div class="w-64 h-64 mx-auto mb-10 img-container">
-                <img src="Logo4.jpg" alt="Logo" onerror="this.style.display='none'">
-            </div>
-            <h1 class="text-5xl md:text-7xl mb-4 tracking-[0.3em] font-light uppercase">Historic Pictures</h1>
-            <p class="text-[10px] tracking-[0.6em] font-light mb-16 opacity-40 uppercase font-sans">AI Native Film Production Studio</p>
-            
-            <div class="fine-line mb-20"></div>
+<main id="top">
 
-            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-16">
-                <a href="https://www.youtube.com/@historicpictures-ai" target="_blank" class="glass-card p-12 flex flex-col items-center gap-6 group home-pillar">
-                    <svg class="w-10 h-10 pillar-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
-                    <div class="space-y-3 text-center">
-                        <h3 class="text-[13px] md:text-sm tracking-[0.5em] uppercase text-white font-serif">The Epics</h3>
-                        <p class="text-[10px] opacity-40 font-light leading-relaxed">Cinematic releases exclusively on YouTube.</p>
-                    </div>
-                </a>
-                
-                <a href="https://x.com/historic_ai_pix" target="_blank" class="glass-card p-10 flex flex-col items-center gap-6 group home-pillar">
-                    <svg class="w-10 h-10 pillar-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                    <div class="space-y-3 text-center">
-                        <h3 class="text-[13px] md:text-sm tracking-[0.5em] uppercase text-white font-serif">The Discourse</h3>
-                        <p class="text-[10px] opacity-40 font-light leading-relaxed">Articles, blogs, and community on X.</p>
-                    </div>
-                </a>
+<section class="hero" aria-label="Historic Pictures">
+  <video id="heroVid" muted loop playsinline preload="none" poster="assets/media/hero-reel-poster.jpg"
+         data-src="assets/media/hero-reel.mp4" data-src-tall="assets/media/hero-reel-portrait.mp4" data-poster-tall="assets/media/hero-reel-poster-portrait.jpg"></video>
+  <div class="wrap">
+    <img class="hands" src="assets/img/hands.png" alt="">
+    <p class="word">Historic Pictures</p>
+    <p class="sub">An AI Film Crew company</p>
+    <hr class="fine">
+    <h1>Historically accurate AI drama.</h1>
+    <p class="lede">Battles, armies and whole cities of the ancient and medieval world, researched from named sources and made with AI. For documentaries, docudrama and historical series. Our director worked on <em>Genghis: Birth of an Empire</em>, now on Amazon Prime.</p>
+    <div class="actions">
+      <a class="btn solid" href="#watch" data-scene><svg class="ico" style="stroke:#000;fill:#000;width:12px;height:12px"><use href="#i-play"/></svg>Press play</a>
+      <a class="btn" href="#contact">Talk to us about your project</a>
+    </div>
+    <p class="cap">On screen, all 100% AI: Genghis (for Authors First) &middot; Kosovo &middot; Dracula</p>
+  </div>
+</section>
 
-                <a href="https://www.patreon.com/c/HistoricPictures" target="_blank" class="glass-card p-10 flex flex-col items-center gap-6 group home-pillar">
-                    <svg class="w-10 h-10 pillar-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M22.957 7.21c-.004-3.078-2.584-5.51-5.625-5.51s-5.612 2.464-5.612 5.51 2.571 5.51 5.612 5.51 5.629-2.431 5.625-5.51zM2.053 2.147v19.706h4.235V2.147H2.053z"/></svg>
-                    <div class="space-y-3 text-center">
-                        <h3 class="text-[13px] md:text-sm tracking-[0.5em] uppercase text-white font-serif">The Vault</h3>
-                        <p class="text-[10px] opacity-40 font-light leading-relaxed">Exclusive expanded archives on Patreon.</p>
-                    </div>
-                </a>
-            </div>
+<!-- The studio site's press carousel, item for item, with Prime Video added first. JS repeats the set for the endless scroll. -->
+<div class="pressbar" aria-label="Our work on screen and in the press">
+  <p class="pb-lbl">The work, on screen and in the press</p>
+  <div class="pb-track" data-n="7"><div>
+    <a href="https://www.amazon.com/gp/video/detail/B0HQ7HT3HT" target="_blank" rel="noopener" title="Prime Video: Genghis: Birth of an Empire"><span class="prime">prime video<svg viewBox="0 0 46 9" fill="none" stroke="#1a98ff" stroke-width="2" stroke-linecap="round"><path d="M2 2c12 7 30 7 42 0M38 1l6 1-2 5"/></svg></span><small>Genghis, on Amazon Prime</small></a>
+    <a href="https://variety.com/2026/biz/news/ai-studio-authors-first-10-million-writers-adapt-books-1236898818/" target="_blank" rel="noopener" title="Variety: Genghis, for Authors First"><img src="assets/img/press/variety-logo.svg" alt="Variety" style="height:28px;filter:brightness(0) invert(1)" loading="lazy"><small>Genghis, for Authors First</small></a>
+    <a href="https://www.forbes.com/sites/maureenkerr/2026/10/06/conn-igguldens-genghis-tests-whether-an-ai-made-tv-series-can-pay/" target="_blank" rel="noopener" title="Forbes: Genghis, for Authors First"><img src="assets/img/press/forbes-logo.svg" alt="Forbes" style="height:28px;filter:brightness(0) invert(1)" loading="lazy"><small>Genghis, for Authors First</small></a>
+    <a href="https://higgsfield.ai/creator-hub/case-studies/authors-first-turned-genghis-storyboards-into-video-takes-in-minutes-with-higgsfield" target="_blank" rel="noopener" title="Higgsfield: Case study: Genghis"><img src="assets/img/press/higgsfield-white.svg" alt="Higgsfield" style="height:22px" loading="lazy"><small>Case study: Genghis</small></a>
+    <a href="https://www.blic.rs/kultura/prvi-trejler-za-film-boj-na-kosovu-kreiran-ai-tehnologijom-odusevio-gledaoce/xw0lbw7" target="_blank" rel="noopener" title="Blic: Battle of Kosovo"><img src="assets/img/press/blic-logo-white.svg" alt="Blic" style="height:48px;margin:-9px 0" loading="lazy"><small>Battle of Kosovo</small></a>
+    <a href="https://www.telegraf.rs/pop-i-kultura/film-tv/4250714-prvi-ai-trejler-za-film-o-boju-na-kosovu-iz-1389-izazvao-lavinu-reakcija-na-drustvenim-mrezama" target="_blank" rel="noopener" title="Telegraf: Battle of Kosovo"><img src="assets/img/press/telegraf-logo-white_icon.svg" alt="Telegraf" style="height:26px" loading="lazy"><small>Battle of Kosovo</small></a>
+    <a href="https://informer.rs/zabava/kultura/1082474/trejler-film-boj-na-kosovu-vestacka-inteligencija" target="_blank" rel="noopener" title="Informer: Battle of Kosovo"><img src="assets/img/press/informer-logo-white.png" alt="Informer" style="height:20px" loading="lazy"><small>Battle of Kosovo</small></a>
+  </div></div>
+</div>
 
-            <!-- Minimalist Secondary Socials Below Pillars -->
-            <div class="flex justify-center gap-10 secondary-socials-minimal opacity-60">
-                <a href="https://facebook.com" target="_blank" title="Facebook">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.324v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
-                </a>
-                <a href="https://tiktok.com" target="_blank" title="TikTok">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.036 2.612-.012 3.914-.012.241 1.585 1.031 3.006 2.224 4.053V8.1c-.964-.132-1.895-.494-2.731-1.045v7.265c-.012 3.535-2.887 6.421-6.421 6.421-3.534 0-6.421-2.886-6.421-6.421 0-3.534 2.887-6.421 6.421-6.421.144 0 .289.006.433.012v3.665c-.144-.012-.289-.024-.433-.024-1.504 0-2.732 1.228-2.732 2.732 0 1.504 1.228 2.732 2.732 2.732 1.504 0 2.732-1.228 2.732-2.732V0z"/></svg>
-                </a>
-                <a href="https://instagram.com" target="_blank" title="Instagram">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                </a>
-            </div>
-        </div>
-    </section>
 
-    <!-- Section: About -->
-    <section id="about" class="py-32 px-6 bg-[#030303]">
-        <div class="max-w-4xl mx-auto space-y-24">
-            
-            <div class="text-center">
-                <h2 class="text-[10px] tracking-[0.5em] uppercase opacity-30 mb-16">About the Studio</h2>
-                
-                <!-- Graphic: Cinematic Still -->
-                <div class="w-full aspect-[21/9] img-container mb-16">
-                    <img src="Generated Image January 27, 2026 - 10_35PM.jpeg" alt="Historical AI Still">
-                </div>
+<section id="watch">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="num">01 &middot; Watch</span>
+      <h2>Press <em>play</em></h2>
+    </div>
+    <div class="yt">
+      <figure class="feat rv">
+        <div class="ytf" data-auto style="background-image:url(https://i.ytimg.com/vi/mLvec_j1QGk/hqdefault.jpg)" data-ytf="mLvec_j1QGk" data-next="ElHsFjz7A20" data-next-title="Temujin Faces Off Against Bekter" data-title="Genghis: Birth of an Empire, Temujin Learns of His Father's Attack"><button type="button" aria-label="Play: Temujin Learns of His Father's Attack"><img src="https://i.ytimg.com/vi/mLvec_j1QGk/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/mLvec_j1QGk/hqdefault.jpg'" alt="" decoding="async"><span class="pl"></span></button></div>
+        <figcaption><span class="tag">For Authors First &middot; On Amazon Prime</span><span class="tag ai">100% AI</span><h3 id="sceneTitle">Temujin Learns of His Father&rsquo;s Attack</h3></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="ytf" data-ytf="ElHsFjz7A20" data-title="Genghis: Birth of an Empire, Temujin Faces Off Against Bekter"><button type="button" aria-label="Play: Temujin Faces Off Against Bekter"><img src="https://i.ytimg.com/vi/ElHsFjz7A20/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ElHsFjz7A20/hqdefault.jpg'" alt="" loading="lazy" decoding="async"><span class="pl"></span></button></div>
+        <figcaption><span class="tag">For Authors First &middot; On Amazon Prime</span><span class="tag ai">100% AI</span><h3>Temujin Faces Off Against Bekter</h3></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="ytf" data-ytf="NYYJmk7oOoY" data-title="The Battle of Kosovo, concept trailer"><button type="button" aria-label="Play: The Battle of Kosovo"><img src="https://i.ytimg.com/vi/NYYJmk7oOoY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/NYYJmk7oOoY/hqdefault.jpg'" alt="" loading="lazy" decoding="async"><span class="pl"></span></button></div>
+        <figcaption><span class="tag">Original &middot; Concept trailer</span><span class="tag ai">100% AI</span><h3>The Battle of Kosovo, 1389</h3></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="ytf" data-ytf="nW6eITc_phs" data-title="Vlad Dracula, concept trailer"><button type="button" aria-label="Play: Vlad Dracula"><img src="https://i.ytimg.com/vi/nW6eITc_phs/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/nW6eITc_phs/hqdefault.jpg'" alt="" loading="lazy" decoding="async"><span class="pl"></span></button></div>
+        <figcaption><span class="tag">Original &middot; Concept trailer</span><span class="tag ai">100% AI</span><h3>Vlad Dracula</h3></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-                <div class="text-xl md:text-2xl leading-relaxed font-light opacity-90 space-y-8 italic text-left">
-                    <p>Historic Pictures is an AI-native historical film studio and community dedicated to reviving serious, cinematic history.</p>
-                    <p>Cinema is one of the most powerful tools humans have ever created for preserving memory, myth, and meaning. Yet historical storytelling today is constrained by centralized production, ideological incentives, and economic inefficiency. The result is a widening gap between audiences who crave grounded, serious historical drama—and an industry increasingly unable or unwilling to produce it.</p>
-                    <p>Historic Pictures exists to close that gap.</p>
-                    <p>We use AI strictly as a production tool, not a substitute for thought, taste, or authorship. Our focus is on historically grounded narrative films—stories built from research, sources, and cultural memory, treated with respect and cinematic intent. This isn’t about speed or novelty; it’s about expanding what a small, independent team can realistically produce.</p>
-                    <p>This is also a community. Historians, writers, artists, technologists, and curious obsessives collaborate openly—sharing sources, debating interpretations, breaking down scenes, and improving projects iteratively. Serious feedback is not just welcomed—it’s essential.</p>
-                    <p>Our commitment is transparency. We’ll acknowledge mistakes. We’ll correct them when warranted. We aim to be historically grounded and source-informed, not dogmatic.</p>
-                    <p>Long term, the aim is simple: build a sustainable, independent studio and ecosystem where historically serious films can be made, refined, and eventually scaled—without gatekeepers, without ideological capture, and without pretending this is easy.</p>
-                </div>
-            </div>
+<!-- 10 Dec (Danilo): more of the good pictures. Stills from our films, auto-scrolling. -->
+<section class="gal" aria-label="Stills from our worlds">
+  <div class="gal-track"><div>
+    <figure><img src="assets/img/gallery/constantinople.jpg" alt="Constantinople, 1453" loading="lazy"><figcaption>Constantinople, 1453</figcaption></figure>
+    <figure><img src="assets/img/gallery/varangian.jpg" alt="The Varangian Guard, c. 1100" loading="lazy"><figcaption>The Varangian Guard, c. 1100</figcaption></figure>
+    <figure><img src="assets/img/carthage/warharbour.jpg" alt="Carthage, the war harbour, c. 150 BC" loading="lazy"><figcaption>Carthage, the war harbour, c. 150 BC</figcaption></figure>
+    <figure><img src="assets/img/gallery/fortress.jpg" alt="Poenari, Vlad Dracula&rsquo;s fortress, c. 1460" loading="lazy"><figcaption>Poenari, Vlad Dracula&rsquo;s fortress, c. 1460</figcaption></figure>
+    <figure><img src="assets/img/carthage/byrsa_threequarter.jpg" alt="Carthage, the Byrsa temple, c. 150 BC" loading="lazy"><figcaption>Carthage, the Byrsa temple, c. 150 BC</figcaption></figure>
+    <figure><img src="assets/img/gallery/monk.jpg" alt="A monk at prayer, 1389" loading="lazy"><figcaption>A monk at prayer, 1389</figcaption></figure>
+    <figure><img src="assets/img/gallery/toast.jpg" alt="A toast before battle, 1389" loading="lazy"><figcaption>A toast before battle, 1389</figcaption></figure>
+    <figure><img src="assets/img/carthage/longlens.jpg" alt="Carthage from the harbour, c. 150 BC" loading="lazy"><figcaption>Carthage from the harbour, c. 150 BC</figcaption></figure>
+  </div></div>
+</section>
 
-            <!-- Mission/Vision/Core Carousel -->
-            <div class="carousel-container glass-card">
-                <div class="carousel-track" id="missionTrack">
-                    <div class="mission-carousel-item">
-                        <h4 class="text-[10px] opacity-40 mb-6 font-sans">Mission</h4>
-                        <p class="text-xl md:text-2xl font-light leading-relaxed italic">To develop historical storytelling as an industry with AI, and to prove that a profitable film studio can be created outside the traditional system.</p>
-                    </div>
-                    <div class="mission-carousel-item">
-                        <h4 class="text-[10px] opacity-40 mb-6 font-sans">Vision</h4>
-                        <p class="text-xl md:text-2xl font-light leading-relaxed italic">To redefine how historical films are made: globally, independently, and outside of mainstream gatekeepers— producing work that remains relevant decades from now because it stays true to its sources.</p>
-                    </div>
-                    <div class="mission-carousel-item">
-                        <h4 class="text-[10px] opacity-40 mb-6 font-sans">Core Beliefs</h4>
-                        <ul class="text-lg md:text-xl font-light space-y-4 italic">
-                            <li>• History is the richest narrative dataset humanity has.</li>
-                            <li>• AI is a lever, not a replacement for human creativity.</li>
-                            <li>• Films are not documentaries. Integrity is mandatory.</li>
-                            <li>• Story comes first — and stays human.</li>
-                            <li>• Process still matters. AI changes where effort is spent.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="absolute bottom-6 right-6 flex gap-4">
-                    <button onclick="moveCarousel('missionTrack', -1)" class="w-10 h-10 flex items-center justify-center border border-white/10 hover:bg-white hover:text-black transition">←</button>
-                    <button onclick="moveCarousel('missionTrack', 1)" class="w-10 h-10 flex items-center justify-center border border-white/10 hover:bg-white hover:text-black transition">→</button>
-                </div>
-            </div>
+<section id="make">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="num">02 &middot; What we make</span>
+      <h2>Recreations, docudrama <em>and films</em></h2>
+    </div>
+    <div class="svcs">
+      <a class="svc rv" href="#contact">
+        <div class="th"><img src="assets/img/places/hall-final.jpg" alt="Rome's envoys before the council of Carthage" loading="lazy"></div>
+        <div class="meta"><div class="ihead"><svg class="ico"><use href="#i-clap"/></svg><span class="k">01 &middot; For your programme</span></div>
+          <h3>Recreations</h3><p>The dramatised sequences your programme needs, cut into your edit.</p><span class="go">Send a brief</span></div>
+      </a>
+      <a class="svc rv" href="#contact">
+        <div class="th"><img src="assets/media/elephant-fight-poster.jpg" alt="Hannibal's army in the Alps" loading="lazy"></div>
+        <div class="meta"><div class="ihead"><svg class="ico"><use href="#i-tv"/></svg><span class="k">02 &middot; A whole series</span></div>
+          <h3>Docudrama</h3><p>One cast and one world, holding across every episode.</p><span class="go">Talk about a series</span></div>
+      </a>
+      <a class="svc rv" href="#watch">
+        <div class="th"><img src="assets/img/films-card.jpg" alt="A knight leads a cavalry charge, from The Battle of Kosovo" loading="lazy"></div>
+        <div class="meta"><div class="ihead"><svg class="ico"><use href="#i-film"/></svg><span class="k">03 &middot; Trailers and films</span></div>
+          <h3>Films</h3><p>Battles, armies and cities, from the widest shot to the close-up.</p><span class="go">See the films</span></div>
+      </a>
+    </div>
+    <div class="head rv" id="work" style="margin-top:110px"><span class="num">Working with us</span><h2>Three ways <em>to work with us</em></h2></div>
+    <div class="ways3">
+      <div class="card glass rv"><svg class="ico"><use href="#i-clap"/></svg><span class="k">01 &middot; Managed service</span><h3>We make it</h3><p>Start here. Send the brief. We research the world, make the drama and deliver the cut, managed end to end.</p></div>
+      <div class="card glass rv"><svg class="ico"><use href="#i-layers"/></svg><span class="k">02 &middot; In-house</span><h3>We set it up in your company</h3><p>Our production system, installed in your company and tuned to your house style. A setup fee, then monthly updates.</p></div>
+      <div class="card glass rv"><svg class="ico"><use href="#i-users"/></svg><span class="k">03 &middot; Training</span><h3>We train your people</h3><p>Live training, week by week, until your editors and producers are making the work themselves.</p></div>
+    </div>
+    <div class="card glass scalecard rv"><div class="sc-txt"><h3>We scale with you</h3><p>More than one crew can make? We bring in directors and editors from our network, on our own system.</p></div>
+      <ol class="lv">
+        <li><i class="m"><u class="on"></u><u></u><u></u></i><b>Start small</b><p>A set piece, a sizzle or a recreation package.</p></li>
+        <li><i class="m"><u class="on"></u><u class="on"></u><u></u></i><b>A full slate</b><p>A run of episodes, one standard across every cut.</p></li>
+        <li><i class="m"><u class="on"></u><u class="on"></u><u class="on"></u></i><b>A long run</b><p>Season after season, one world and one standard.</p></li>
+      </ol></div>
+    <p class="ways-go rv">Most clients start with one sequence. <a class="btn" href="#contact">Talk to us about your project</a></p>
+  </div>
+</section>
 
-            <!-- Full Founding Thesis: Collapsible -->
-            <details class="group glass-card overflow-hidden">
-                <summary class="p-12 flex justify-between items-center group-open:bg-white/5 transition">
-                    <h4 class="text-[10px] opacity-30">Founding Thesis</h4>
-                    <span class="text-xs opacity-30 group-open:rotate-180 transition-transform">↓</span>
-                </summary>
-                <div class="p-12 pt-0 text-base md:text-lg font-light opacity-70 space-y-8 leading-relaxed italic border-t border-white/5 mt-[-1px]">
-                    <p>Modern cinema is controlled by a small Hollywood production elite and the ideologies they choose to enforce. Today it’s a different orthodoxy, but the mechanism is the same. A handful of people decide what stories are acceptable, what values must be signaled, and what masculinity, heroism, or morality looks like.</p>
-                    <p>This system has always been corrupt. Gatekeepers control access, money, and careers, and history shows exactly how that power gets abused. Media has been a propaganda tool for too long, and the results are obvious: hollow “message-first” storytelling, historically incoherent casting, and endless rewrites of the past to fit modern political tastes. Why invent when reality is already richer? Why distort history when the truth is far more compelling?</p>
-                    <p>Casting Achilles or Cleopatra as black people isn’t progressive—it’s lazy and insulting. It implies only European stories are worth telling, while everyone else must be awkwardly inserted into them. There are countless real African, Middle Eastern, Asian, and Indigenous heroes whose stories have never been told on screen. At Historic Pictures, we intend to tell those stories too—rooted in historical reality.</p>
-                    <p>AI changes everything. AI will strip power from the gatekeepers and democratize filmmaking. Our goal is to push the medium to its limits: realism, historical grounding, cinematic quality, and atmosphere. Every shot deliberate. Every detail researched. Layers of reference, texture, and meaning—carrying the weight of centuries.</p>
-                    <p>What actually happened is more powerful than what’s imagined. Fiction is easy—everyone has an imagination. Reality is harder, stranger, and infinitely more compelling. Real people lived, fought, believed, betrayed, prayed, and died. Truth doesn’t need invention—it demands respect.</p>
-                </div>
-            </details>
 
-            <!-- Join Our Community: Immediately after Founding Thesis -->
-            <div class="mt-20 text-center">
-                <h4 class="text-2xl md:text-3xl italic mb-6 uppercase tracking-widest">JOIN OUR COMMUNITY</h4>
-                <p class="text-base opacity-60 font-light mb-10 max-w-2xl mx-auto italic leading-relaxed">
-                    Our community is a gathering point for history and AI enthusiasts who use these tools as a looking glass into the past. We recreate, debate, and revive history iteratively—sharpening our collective memory through generative craft. 
-                    <br><br>
-                    If you’re interested in recreating the past through a new lens, start here.
-                </p>
-                <a href="https://x.com/i/communities/2015254138607776083" target="_blank" class="px-12 py-5 border border-white/20 text-[10px] tracking-[0.5em] uppercase hover:bg-white hover:text-black transition inline-block font-sans">Join X Community</a>
-            </div>
-        </div>
-    </section>
+<section id="how">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="num">03 &middot; How it&rsquo;s made</span>
+      <h2>One system, <em>script to screen</em></h2>
+      <p class="lede">A script goes in. AI agents do the research, the prep, the generation and the checking. A director makes every creative call and cuts the film.</p>
+    </div>
+    <figure class="film rv">
+      <video data-inview data-src="assets/media/hp-how-film.mp4" poster="assets/media/hp-how-film-poster.jpg" muted loop playsinline controls preload="none" aria-label="How a scene gets made, from the script to the finished scene"></video>
+      <figcaption><svg class="ico"><use href="#i-play"/></svg><div><b>How a scene gets made</b><span>The workflow step by step, from the script to the finished scene. Plays muted; turn the sound on in the player.</span></div></figcaption>
+    </figure>
+    <div class="wb rv">
+      <div class="wb-head">
+        <span class="k">The World Builder</span>
+        <h3>One researched model of the period</h3>
+        <p>Its peoples, dress, arms, buildings and objects, and the rules for who wears and carries what. Every character, location and prop sheet comes from it.</p>
+      </div>
+      <figure class="film wbfilm">
+        <video data-inview data-src="assets/media/wb-demo.mp4" poster="assets/media/wb-demo-poster.jpg" muted loop playsinline preload="none" aria-label="The World Builder, then the people, places and things it makes"></video>
+      </figure>
+      <ul>
+        <li><svg class="ico"><use href="#i-users"/></svg>Hundreds of extras, each dressed right for its unit.</li>
+        <li><svg class="ico"><use href="#i-shield"/></svg>Swords, helmets and shields designed from museum finds.</li>
+        <li><svg class="ico"><use href="#i-castle"/></svg>Cities and villages modelled in 3D on the real terrain.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-    <!-- Break: Cinematic Production Still (Positioned to reveal faces) -->
-    <div class="w-full h-[60vh] img-container break-image border-y border-white/5 mt-[60px]">
-        <img src="Generated Image January 27, 2026 - 9_29PM.jpeg" alt="Cinematic Production Still">
+<section class="band" id="why">
+  <img src="assets/img/places/life-1_establishing.jpg" alt="" loading="lazy">
+  <div class="wrap rv">
+    <span class="num">Why Historic Pictures</span>
+    <blockquote style="margin-top:18px">We follow the sources.</blockquote>
+    <p>The battles and cities a budget used to cut are now the scenes we make. AI makes it possible. The sources make it true.</p>
+  </div>
+</section>
+
+<section id="world">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="num">04 &middot; The world</span>
+      <h2>Cast, costume and sets. <em>Researched first.</em></h2>
+      <p class="lede">Every person, place and prop designed from the record before a single shot. You approve them, and they hold in every shot.</p>
+    </div>
+    <div class="worldg">
+      <figure class="rv"><div class="stack">
+        <img src="assets/img/world/cast-1.jpg" alt="Character sheet: a cavalry commander, front, back and close-up" loading="lazy" style="animation-delay:0s">
+        <img src="assets/img/world/cast-2.jpg" alt="Character sheet: a Numidian horseman" loading="lazy" style="animation-delay:3s">
+        <img src="assets/img/people/fabius.jpg" alt="Character sheet: Fabius, Roman envoy" loading="lazy" style="animation-delay:6s">
+        <img src="assets/img/world/cast-4.jpg" alt="Character sheet: a Gallic warrior" loading="lazy" style="animation-delay:9s">
+        <img src="assets/img/world/cast-5.jpg" alt="Character sheet: a young Carthaginian general" loading="lazy" style="animation-delay:12s">
+      </div><figcaption><svg class="ico"><use href="#i-shirt"/></svg><div><b>Cast and costume</b><span>Every character, front, back and close-up.</span></div></figcaption></figure>
+      <figure class="rv"><div class="stack">
+        <img src="assets/img/world/set-1.jpg" alt="A council hall laid out in 3D" loading="lazy" style="animation-delay:0s">
+        <img src="assets/img/world/set-2.jpg" alt="The same hall in the finished shot" loading="lazy" style="animation-delay:3s">
+        <img src="assets/img/world/set-3.jpg" alt="Carthage from the sea" loading="lazy" style="animation-delay:6s">
+        <img src="assets/img/world/set-4.jpg" alt="The circular war harbour" loading="lazy" style="animation-delay:9s">
+        <img src="assets/img/world/set-5.jpg" alt="A temple stair above the city" loading="lazy" style="animation-delay:12s">
+      </div><figcaption><svg class="ico"><use href="#i-castle"/></svg><div><b>Sets and locations</b><span>Built in 3D from the archaeology.</span></div></figcaption></figure>
+      <figure class="rv"><div class="stack">
+        <div class="pair" style="animation-delay:0s"><img src="assets/img/world/prop-1.jpg" alt="A general's bronze helmet" loading="lazy"><img src="assets/img/world/prop-2.jpg" alt="A curved sword and scabbard" loading="lazy"></div>
+        <div class="pair" style="animation-delay:3s"><img src="assets/img/world/prop-3.jpg" alt="A Gallic shield" loading="lazy"><img src="assets/img/world/prop-4.jpg" alt="A Gallic chief's helmet" loading="lazy"></div>
+        <div class="pair" style="animation-delay:6s"><img src="assets/img/world/prop-6.jpg" alt="A cavalry commander's helmet" loading="lazy"><img src="assets/img/world/prop-5.jpg" alt="A Gallic sword and scabbard" loading="lazy"></div>
+        <div class="pair" style="animation-delay:9s"><img src="assets/img/world/prop-7.jpg" alt="A Punic officer's helmet" loading="lazy"><img src="assets/img/world/prop-9.jpg" alt="A gold torc" loading="lazy"></div>
+        <div class="pair" style="animation-delay:12s"><img src="assets/img/world/prop-8.jpg" alt="A young general's helmet" loading="lazy"><img src="assets/img/world/prop-10.jpg" alt="A chieftain's helmet" loading="lazy"></div>
+      </div><figcaption><svg class="ico"><use href="#i-sword"/></svg><div><b>Props and armoury</b><span>Made once from surviving finds, carried in every shot.</span></div></figcaption></figure>
     </div>
 
-    <!-- Section: Projects -->
-    <section id="projects" class="py-32 px-6 bg-[#000000]">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-[10px] tracking-[0.5em] uppercase opacity-30 mb-16 text-center">Projects</h2>
+    <div class="scale rv">
+      <div class="top"><h3>A six-part series, at Hannibal scale</h3><span>Our Hannibal world, multiplied out across six episodes.</span></div>
+      <div class="stats">
+        <div><svg class="ico"><use href="#i-users"/></svg><b>600+</b><span>Roles cast</span></div>
+        <div><svg class="ico"><use href="#i-shirt"/></svg><b>2,700+</b><span>Pieces of dress and arms</span></div>
+        <div><svg class="ico"><use href="#i-map"/></svg><b>60+</b><span>Peoples, cities and battlefields</span></div>
+        <div><svg class="ico"><use href="#i-layers"/></svg><b>1</b><span>World, holding in every shot</span></div>
+      </div>
+    </div>
 
-            <!-- Project 1: Kosovo -->
-            <div class="mb-32">
-                <div class="mb-16">
-                    <h2 class="text-4xl md:text-6xl italic mb-4 uppercase tracking-widest">THE BATTLE OF KOSOVO</h2>
-                    <p class="text-[10px] tracking-[0.4em] uppercase opacity-40 font-sans">FEATURED PROJECT / V1</p>
-                </div>
+  </div>
+</section>
 
-                <div class="video-container mb-12 border border-white/10">
-                    <iframe src="https://www.youtube.com/embed/NYYJmk7oOoY" 
-                            title="The Battle of Kosovo Proof of Concept" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                            allowfullscreen></iframe>
-                </div>
+<section class="band band-city" aria-label="Constantinople, 1453">
+  <img src="assets/img/constantinople-banner.jpg" alt="Constantinople in 1453: the Hagia Sophia, the Hippodrome and the sea walls above the Bosphorus" loading="lazy">
+  <div class="wrap rv">
+    <span class="num">Constantinople, 1453</span>
+    <blockquote style="margin-top:18px">Whole cities, as they stood.</blockquote>
+    <p>Walls, harbours, churches and streets, rebuilt from the record. Then filmed.</p>
+  </div>
+</section>
 
-                <div class="max-w-4xl text-base font-light leading-relaxed opacity-80 italic space-y-6">
-                    <p>The Battle of Kosovo project is an AI-assisted cinematic proof of concept exploring how historically grounded narratives can be told outside the traditional studio system. It is a narrative film project, informed by historical sources, epic poetry, and visual tradition.</p>
-                    <p>Feedback — both historical and cinematic — is part of the process, and future versions will refine elements based on what works and what doesn’t.</p>
-                </div>
-            </div>
-
-            <!-- Project 2: Vlad Dracula -->
-            <div class="mb-16">
-                <div class="mb-16">
-                    <h2 class="text-4xl md:text-6xl italic mb-4 uppercase tracking-widest">VLAD DRACULA</h2>
-                    <p class="text-[10px] tracking-[0.4em] uppercase opacity-40 font-sans">CONCEPT TRAILER / V1</p>
-                </div>
-
-                <div class="video-container mb-12 border border-white/10">
-                    <iframe src="https://www.youtube.com/embed/nW6eITc_phs" 
-                            title="Vlad Dracula AI Concept Trailer" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                            allowfullscreen></iframe>
-                </div>
-
-                <div class="max-w-4xl text-base font-light leading-relaxed opacity-80 italic space-y-6">
-                    <p>An AI-concept trailer for Vlad III Dracula, also known as the Impaler. This project carries historical weight in every shot, from the characters' facial likenesses to reconstructions of Târgovište castle and courtroom interiors based on archaeological evidence.</p>
-                    <p>The visual language incorporates authentic heraldic symbols of the Drăculești, Basarab, and Corvinus families, aiming to bridge the gap between historical record and cinematic imagination. Every detail serves to ground the legendary figure in his true 15th-century Wallachian context.</p>
-                </div>
-            </div>
+<section id="accuracy">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="num">05 &middot; Accuracy</span>
+      <h2>Historically accurate <em>by design</em></h2>
+      <p class="lede">Every person, building and object is researched before it is filmed. Carthage and a Serbian village, built from the archaeology, show how it looks.</p>
+    </div>
+    <div class="pair2 rv">
+      <figure class="film">
+        <video data-inview data-src="assets/media/carthage-chain.mp4" poster="assets/media/carthage-chain.jpg" muted loop playsinline controls preload="none" aria-label="Carthage, from the 3D model to the finished shot"></video>
+        <figcaption><svg class="ico"><use href="#i-castle"/></svg><div><b>Carthage, c. 150 BC</b><span>From the 3D model on the real terrain to the finished shot.</span></div></figcaption>
+      </figure>
+      <figure class="film">
+        <video data-inview data-src="assets/media/serbian-village.mp4" poster="assets/media/serbian-village-poster.jpg" muted loop playsinline controls preload="none" aria-label="A medieval Serbian village, from the 3D layout to the finished frame"></video>
+        <figcaption><svg class="ico"><use href="#i-map"/></svg><div><b>A Serbian village, 16th century</b><span>Laid out in 3D, then finished as the frame.</span></div></figcaption>
+      </figure>
+    </div>
+    <div class="carthage rv">
+      <div>
+        <div class="ba" id="ba">
+          <img class="bot" src="assets/img/places/hall-final.jpg" alt="Council hall of Carthage, final frame">
+          <img class="top" src="assets/img/places/hall-3d.jpg" alt="Council hall of Carthage, 3D layout">
+          <span class="t l">3D layout</span><span class="t r">Final frame</span>
+          <div class="bar"></div>
         </div>
-    </section>
-
-    <!-- Section: Media -->
-    <section id="media" class="py-32 px-6 bg-[#030303] border-t border-white/5">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-[10px] tracking-[0.5em] uppercase opacity-30 mb-16 text-center">In The Press</h2>
-            <div class="mb-16 text-center">
-                <h2 class="text-4xl md:text-6xl italic mb-4 uppercase tracking-widest">MEDIA COVERAGE</h2>
-                <p class="text-[10px] tracking-[0.4em] uppercase opacity-40 font-sans">SERBIAN NATIONAL PRESS</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Telegraf -->
-                <a href="https://www.telegraf.rs/pop-i-kultura/film-tv/4250714-prvi-ai-trejler-za-film-o-boju-na-kosovu-iz-1389-izazvao-lavinu-reakcija-na-drustvenim-mrezama" target="_blank" class="glass-card p-10 flex flex-col gap-6 group">
-                    <h4 class="text-2xl italic tracking-widest text-white/90">TELEGRAF</h4>
-                    <div class="fine-line opacity-20"></div>
-                    <p class="text-sm opacity-60 italic leading-relaxed">"First AI trailer for the film about the Battle of Kosovo from 1389 caused an avalanche of reactions on social media."</p>
-                    <span class="text-[9px] tracking-[0.3em] uppercase opacity-30 mt-auto group-hover:opacity-100 transition">Read Article →</span>
-                </a>
-
-                <!-- Blic -->
-                <a href="https://www.blic.rs/kultura/prvi-trejler-za-film-boj-na-kosovu-kreiran-ai-tehnologijom-odusevio-gledaoce/xw0lbw7" target="_blank" class="glass-card p-10 flex flex-col gap-6 group">
-                    <h4 class="text-2xl italic tracking-widest text-white/90">BLIC</h4>
-                    <div class="fine-line opacity-20"></div>
-                    <p class="text-sm opacity-60 italic leading-relaxed">"The first trailer for the film 'Battle of Kosovo' created with AI technology delighted viewers."</p>
-                    <span class="text-[9px] tracking-[0.3em] uppercase opacity-30 mt-auto group-hover:opacity-100 transition">Read Article →</span>
-                </a>
-
-                <!-- Informer -->
-                <a href="https://informer.rs/zabava/kultura/1082474/trejler-film-boj-na-kosovu-vestacka-inteligencija" target="_blank" class="glass-card p-10 flex flex-col gap-6 group">
-                    <h4 class="text-2xl italic tracking-widest text-white/90">INFORMER</h4>
-                    <div class="fine-line opacity-20"></div>
-                    <p class="text-sm opacity-60 italic leading-relaxed">"Trailer for the film 'Battle of Kosovo' - Artificial Intelligence: A new perspective on historical epics."</p>
-                    <span class="text-[9px] tracking-[0.3em] uppercase opacity-30 mt-auto group-hover:opacity-100 transition">Read Article →</span>
-                </a>
-            </div>
+        <div class="ba-pick" id="baPick">
+          <button class="on" data-a="hall">Council hall</button>
+          <button data-a="dais">The dais</button>
+          <button data-a="steps">Temple steps</button>
         </div>
-    </section>
+      </div>
+      <div class="txt">
+        <span class="k">Case &middot; Punic Carthage</span>
+        <h3>Carthage, built from the archaeology</h3>
+        <p>The Punic city, built whole in 3D on real terrain. Drag to see a set go from layout to finished frame.</p>
+        <p class="src">Hurst, Rakob and Lancel on the harbours and the Byrsa; Kerkouane; Diodorus; Appian.</p>
+      </div>
+    </div>
+    <div class="finals rv">
+      <figure><img src="assets/img/carthage/byrsafrombelow.jpg" alt="Carthage: The Byrsa above the houses" loading="lazy"><figcaption>The Byrsa above the houses</figcaption></figure>
+      <figure><img src="assets/img/carthage/byrsa_roofs.jpg" alt="Carthage: The temple over the roofs" loading="lazy"><figcaption>The temple over the roofs</figcaption></figure>
+      <figure><img src="assets/img/carthage/baal_closeup.jpg" alt="Carthage: The temple of Baal Hammon" loading="lazy"><figcaption>The temple of Baal Hammon</figcaption></figure>
+      <figure><img src="assets/img/carthage/byrsa_aerial.jpg" alt="Carthage: The Byrsa from above" loading="lazy"><figcaption>The Byrsa from above</figcaption></figure>
+      <figure><img src="assets/img/carthage/seawallhigh.jpg" alt="Carthage: The city above the sea wall" loading="lazy"><figcaption>The city above the sea wall</figcaption></figure>
+      <figure><img src="assets/img/carthage/byrsa_circular.jpg" alt="Carthage: The harbours and the city" loading="lazy"><figcaption>The harbours and the city</figcaption></figure>
+    </div>
+    <div class="head rv" style="margin-top:90px"><span class="num">Built in</span><p class="lede" style="margin-top:12px">Every department a film crew has, run by AI, with a director signing off each one.</p></div>
+    <div class="acc">
+      <div class="tile rv"><svg class="ico"><use href="#i-search"/></svg><h3>Researched first</h3><p>Peoples, dress, arms and places from named sources.</p></div>
+      <div class="tile rv"><svg class="ico"><use href="#i-shield"/></svg><h3>Every shot checked</h3><p>Against the approved world, across the whole series.</p></div>
+      <div class="tile rv"><svg class="ico"><use href="#i-book"/></svg><h3>Sources on record</h3><p>What each person, building and object rests on, and what we invented.</p></div>
+      <div class="tile rv"><svg class="ico"><use href="#i-users"/></svg><h3>Your historians, built in</h3><p>Your advisers review the world and every cut. A named director signs off.</p></div>
+      <div class="tile rv"><svg class="ico"><use href="#i-msg"/></svg><h3>Direct it in plain English</h3><p>Notes the way you would give a crew. Nothing final until you sign.</p></div>
+      <div class="tile rv"><svg class="ico"><use href="#i-cut"/></svg><h3>Rough cut first</h3><p>Notes on a rough cut. Only the shots that make it are finished.</p></div>
+    </div>
+    <div class="depts rv">
+      <span class="k">An agent for every department</span>
+      <ol class="flow">
+        <li><div class="st"><svg class="ico"><use href="#i-search"/></svg><b>Story</b></div><ul><li>Writers&rsquo; room</li><li>Research and reference</li></ul><span class="ok">Director signs off</span></li>
+        <li><div class="st"><svg class="ico"><use href="#i-shirt"/></svg><b>Design</b></div><ul><li>Character and costume</li><li>Art department</li><li>Previz and 3D layout</li></ul><span class="ok">Director signs off</span></li>
+        <li><div class="st"><svg class="ico"><use href="#i-cut"/></svg><b>Shoot</b></div><ul><li>Shot design</li><li>Performance</li><li>Camera</li></ul><span class="ok">Director signs off</span></li>
+        <li><div class="st"><svg class="ico"><use href="#i-layers"/></svg><b>Post</b></div><ul><li>Script supervisor</li><li>Dailies</li><li>QC and editorial</li><li>Finishing</li></ul><span class="ok">Director signs off</span></li>
+      </ol>
+      <p class="flow-note">Every stage is checked against the approved world before the next one starts.</p>
+    </div>
+    <div class="head rv" style="margin-top:80px"><span class="num">What we hold to</span></div>
+    <ul class="rules">
+      <li class="rv"><svg class="ico"><use href="#i-book"/></svg><span><b>Sources first.</b> Designed from the record before it is filmed.</span></li>
+      <li class="rv"><svg class="ico"><use href="#i-tag"/></svg><span><b>Invention is labelled.</b> Where the record is silent, we say so.</span></li>
+      <li class="rv"><svg class="ico"><use href="#i-info"/></svg><span><b>AI use is disclosed,</b> to your broadcaster&rsquo;s standard.</span></li>
+      <li class="rv"><svg class="ico"><use href="#i-user-x"/></svg><span><b>No real person&rsquo;s likeness</b> without consent.</span></li>
+      <li class="rv"><svg class="ico"><use href="#i-ban"/></svg><span><b>No fake archive.</b> Nothing passes for real footage.</span></li>
+      <li class="rv"><svg class="ico"><use href="#i-lock"/></svg><span><b>Your material stays yours,</b> used on your project only.</span></li>
+    </ul>
+  </div>
+</section>
 
-    <!-- Section: Team -->
-    <section id="team" class="py-32 px-6 bg-[#000000] border-t border-white/5">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl md:text-6xl italic mb-16 text-center uppercase tracking-widest">TEAM</h2>
-            
-            <div class="flex flex-col gap-16 items-center">
-                <div class="text-center">
-                    <h3 class="text-3xl italic subheading">Danilo</h3>
-                    <p class="text-[10px] tracking-[0.3em] opacity-40 font-sans mt-2">Founder & Creative Director</p>
-                </div>
+<hr class="fine">
 
-                <!-- Team Carousel -->
-                <div class="carousel-container w-full">
-                    <div class="carousel-track" id="teamTrack">
-                        <div class="team-carousel-item img-container"><img src="image1.png" alt="Danilo GOT 1"></div>
-                        <div class="team-carousel-item img-container"><img src="image2.png" alt="Danilo GOT 2"></div>
-                        <div class="team-carousel-item img-container"><img src="image3.png" alt="Danilo GOT 3"></div>
-                        <div class="team-carousel-item img-container"><img src="image4.png" alt="Danilo GOT 4"></div>
-                    </div>
-                    <div class="absolute bottom-6 right-6 flex gap-4">
-                        <button onclick="moveCarousel('teamTrack', -1)" class="w-10 h-10 flex items-center justify-center glass-card hover:bg-white hover:text-black transition">←</button>
-                        <button onclick="moveCarousel('teamTrack', 1)" class="w-10 h-10 flex items-center justify-center glass-card hover:bg-white hover:text-black transition">→</button>
-                    </div>
-                </div>
+<section id="studio">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="num">The studio</span>
+      <h2>A studio <em>you can commission</em></h2>
+    </div>
+    <ol class="pf">
+      <li class="glass rv"><svg class="ico"><use href="#i-layers"/></svg><b>Our own production system</b><p>Research to final cut. The same standard on every project.</p></li>
+      <li class="glass rv"><svg class="ico"><use href="#i-users"/></svg><b>A network we bring in</b><p>AI directors and editors per project. As your slate grows, so does the crew.</p></li>
+      <li class="glass rv"><svg class="ico"><use href="#i-award"/></svg><b>Genghis, on Amazon Prime</b><p>Our director worked on the AI team behind <em>Genghis</em>, for Authors First. <em>Kosovo</em> made Serbia&rsquo;s national press.</p></li>
+    </ol>
+  </div>
+</section>
 
-                <div class="max-w-3xl text-base md:text-lg leading-relaxed font-light opacity-80 space-y-6 italic">
-                    <p>I’ve been a history nerd for as long as I can remember. By the age of 11, films like Braveheart, Gladiator, and Troy had captured my imagination—not because they were perfect, but because they were EPIC. That interest grew through strategy games like Age of Empires, Total War, and Mount & Blade: Bannerlord.</p>
-                    <p>Professionally, I’m an entrepreneur working in SaaS. I’ve raised capital, built a startup, and successfully exited it. I’m used to building things from scratch, releasing fast, working within constraints, and learning by doing rather than theorizing.</p>
-                    <p>Historic Pictures is a natural intersection of those two worlds for me: deep interest in history and storytelling, combined with a builder’s mindset. I’m not coming at this as a filmmaker by trade—I’m coming at it as someone who obsesses over systems, narrative, execution, and getting things made.</p>
-                    <p>I also had the opportunity to be an extra in Game of Thrones Season 4 (Episodes 2 and 7). Being on set, watching how large-scale historical fantasy is produced was an incredible experience—and one that stuck with me long after.</p>
-                </div>
-            </div>
+<hr class="fine">
 
-            <!-- Join the Studio -->
-            <div class="mt-32 p-16 glass-card text-center border border-white/5">
-                <h4 class="text-3xl md:text-4xl italic mb-6 uppercase tracking-widest">JOIN THE PRODUCTION</h4>
-                <p class="text-base opacity-60 font-light mb-10 max-w-2xl mx-auto italic leading-relaxed">
-                    We are seeking researchers, sound designers, filmmakers, editors, composers, historians, and AI artists. We are also seeking forward-thinking investors who share our vision for the future of independent cinema. 
-                    If you want to bypass the gatekeepers and build the future of historical cinema, get in touch.
-                </p>
-                <a href="#contact" class="px-12 py-5 border border-white/20 text-[10px] tracking-[0.5em] uppercase hover:bg-white hover:text-black transition inline-block font-sans">Inquire to Join</a>
-            </div>
-        </div>
-    </section>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="num">06 &middot; Contact</span>
+      <h2>Tell us about <em>your project</em></h2>
+      <p class="lede">The project, the period and the moments you want on screen. A few lines is enough.</p>
+    </div>
+    <a class="mail rv" href="mailto:hello@historic.pictures">hello@historic.pictures</a>
+    <p class="who rv">Danilo Podrascanin, our director, replies himself. Film school, then seven years in AI, including DataRobot and Bella, a VC-backed startup he founded and exited.</p>
+    <p class="small rv">Every project is quoted after a first call &middot; Based in Australia, working anywhere</p>
+  </div>
+</section>
 
-    <!-- Section: Contact -->
-    <section id="contact" class="py-32 px-6 bg-[#000000]">
-        <div class="max-w-2xl mx-auto text-center">
-            <h2 class="text-4xl italic mb-6 uppercase tracking-widest">DIRECT INQUIRIES</h2>
-            <p class="text-xs font-light opacity-40 mb-12 font-sans tracking-widest">For recruitment, investment, business, or collaboration.</p>
-            
-            <div class="flex justify-center gap-16">
-                <!-- Email Icon -->
-                <a href="mailto:historic.pictures.ai@gmail.com" class="hover:opacity-50 transition" title="Email Inquiries">
-                    <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                </a>
-                <!-- X Icon -->
-                <a href="https://x.com/historic_ai_pix" target="_blank" class="hover:opacity-50 transition" title="X DM">
-                    <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </a>
-            </div>
-        </div>
-    </section>
+</main>
 
-    <!-- Footer -->
-    <footer class="py-24 px-6 text-center border-t border-white/5">
-        <p class="text-[10px] tracking-[1em] uppercase opacity-20 font-sans">Historic Pictures</p>
-    </footer>
+<hr class="fine">
+<footer>
+  <p class="word">Historic Pictures</p>
+  <p class="co">An <a href="https://aifilmcrew.studio" target="_blank" rel="noopener">AI Film Crew</a> company &middot; &copy; 2026</p>
+  <nav aria-label="Channels">
+    <a href="https://www.youtube.com/@historicpictures-ai" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://x.com/historic_ai_pix" target="_blank" rel="noopener">X</a>
+  </nav>
+</footer>
 
-    <script>
-        const carouselStates = { 'teamTrack': 0, 'missionTrack': 0 };
+<script>
+(function(){
+  var menu=document.getElementById('menu'),bg=document.getElementById('burger');
+  bg.onclick=function(){var o=menu.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+  menu.querySelectorAll('a').forEach(function(a){a.onclick=function(){menu.classList.remove('open')}});
 
-        function moveCarousel(id, dir) {
-            const track = document.getElementById(id);
-            if (!track) return;
-            const items = track.querySelectorAll(':scope > div');
-            const totalItems = items.length;
-            carouselStates[id] = (carouselStates[id] + dir + totalItems) % totalItems;
-            track.style.transform = `translateX(-${carouselStates[id] * 100}%)`;
-        }
+  /* hero: a tall box (phones) gets the 1080-tall portrait reel and poster */
+  var v=document.getElementById('heroVid'),r=v.parentNode.getBoundingClientRect(),tall=r.width/r.height<.7;
+  if(tall) v.poster=v.dataset.posterTall;
+  var c=navigator.connection||{};
+  if(!c.saveData){v.src=tall?v.dataset.srcTall:v.dataset.src;v.play().catch(function(){});}
 
-        setInterval(() => moveCarousel('missionTrack', 1), 8000);
-    </script>
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  /* only one sound-on video at a time */
+  document.addEventListener('play',function(e){var t=e.target;if(!(t instanceof HTMLVideoElement)||t===v||t.muted)return;
+    document.querySelectorAll('video').forEach(function(o){if(o!==t&&o!==v&&!o.paused&&!o.muted)o.pause()})},true);
+
+  /* carousels (press bar, stills): repeat the set, auto-scroll, pause on hover, click-and-drag with a mouse, swipe on touch */
+  var carousel=function(tr,copies,speed){var row=tr.firstElementChild,N=row.children.length,html=row.innerHTML,out='';
+    for(var i=0;i<copies;i++)out+=html;row.innerHTML=out;
+    [].slice.call(row.children,N).forEach(function(k){k.setAttribute('aria-hidden','true');k.tabIndex=-1});
+    var pos=0,hold=0,last=performance.now(),hover=false,drag=null,moved=false;
+    var period=function(){var k=row.children;return k.length>N?k[N].offsetLeft-k[0].offsetLeft:0};
+    var wrap=function(){var P=period();if(!P)return;if(tr.scrollLeft>=P*2-1)tr.scrollLeft-=P;else if(tr.scrollLeft<1)tr.scrollLeft+=P;pos=tr.scrollLeft};
+    tr.addEventListener('mouseenter',function(){hover=true});tr.addEventListener('mouseleave',function(){hover=false});
+    ['touchstart','touchmove','wheel'].forEach(function(ev){tr.addEventListener(ev,function(){hold=performance.now()+2500},{passive:true})});
+    tr.addEventListener('scroll',function(){if(performance.now()<hold||drag){pos=tr.scrollLeft}},{passive:true});
+    tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,l:tr.scrollLeft};moved=false;tr.classList.add('drag');hold=Infinity});
+    addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x;if(Math.abs(dx)>4)moved=true;tr.scrollLeft=drag.l-dx;
+      var P=period();if(P&&tr.scrollLeft>=P*2-1){drag.l-=P;tr.scrollLeft-=P}else if(P&&tr.scrollLeft<1){drag.l+=P;tr.scrollLeft+=P}pos=tr.scrollLeft});
+    addEventListener('pointerup',function(){if(!drag)return;drag=null;tr.classList.remove('drag');hold=performance.now()+1500});
+    tr.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+    tr.addEventListener('dragstart',function(e){e.preventDefault()});
+    (function step(t){var dt=Math.min(64,t-last);last=t;var P=period();
+      if(P&&!hover&&!drag&&t>hold){pos+=dt*speed;if(pos>=P)pos-=P;tr.scrollLeft=pos}
+      else if(P&&!drag)wrap();
+      requestAnimationFrame(step)})(last)};
+  var tr=document.querySelector('.pb-track');if(tr)carousel(tr,4,.045);
+  var gtr=document.querySelector('.gal-track');if(gtr)carousel(gtr,3,.05);
+
+  /* click-to-play YouTube posters */
+  document.querySelectorAll('[data-ytf]:not([data-auto])').forEach(function(box){var b=box.querySelector('button');if(!b)return;
+    b.addEventListener('click',function(){document.querySelectorAll('video').forEach(function(x){if(x!==v&&!x.paused)x.pause()});
+      var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(box.dataset.ytf)+'?autoplay=1&rel=0&playsinline=1';
+      f.title=box.dataset.title||'Video player';f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;box.replaceChild(f,b)})});
+
+  /* the Genghis scene autoplays muted when half on screen (as on the portfolio and studio site), pauses when scrolled away,
+     the first click or key turns the sound on, and when it ends the second Temujin scene plays once */
+  var LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var box=document.querySelector('.ytf[data-auto]');
+  if(box){var id=box.dataset.ytf,on=false,muted=true,saveData=c.saveData;
+    var cmd=function(func,args){var f=box.querySelector('iframe');if(f)f.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:args||[]}),'*')};
+    var load=function(sound){if(on)return;on=true;
+      if(navigator.userActivation&&navigator.userActivation.hasBeenActive)sound=true;
+      if(LOCAL)sound=false;muted=!sound;
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute='+(sound?0:1)+'&playsinline=1&rel=0&enablejsapi=1';
+      f.title=box.dataset.title;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;
+      box.innerHTML='';box.appendChild(f);
+      f.addEventListener('load',function(){f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'scene',channel:'widget'}),'*');cmd('addEventListener',['onStateChange'])});
+      if(muted){var b=document.createElement('button');b.type='button';b.className='snd';b.innerHTML='&#128264; Sound on';
+        b.addEventListener('click',function(e){e.stopPropagation();soundOn()});box.appendChild(b)}};
+    var soundOn=function(){if(!on||!muted)return;muted=false;cmd('unMute');cmd('setVolume',[100]);cmd('playVideo');var b=box.querySelector('.snd');if(b)b.remove()};
+    /* sound comes on by itself (10 Dec, Danilo): browsers only allow it after a first tap, click or key, so it starts
+       with sound if the visitor has touched the page, else on their first touch. Local preview stays silent. */
+    if(!LOCAL)['pointerdown','keydown','touchstart'].forEach(function(ev){addEventListener(ev,function(){if(on)soundOn()},{capture:true,passive:true})});
+    var next=box.dataset.next,chained=false;
+    addEventListener('message',function(e){if(!next||chained||!/youtube/.test(e.origin)||typeof e.data!=='string')return;
+      var d;try{d=JSON.parse(e.data)}catch(err){return}
+      var st=d.event==='onStateChange'?d.info:(d.event==='infoDelivery'&&d.info&&'playerState' in d.info?d.info.playerState:null);
+      if(st!==0)return;chained=true;cmd('loadVideoById',[{videoId:next,startSeconds:0}]);
+      var t=document.getElementById('sceneTitle');if(t)t.textContent=box.dataset.nextTitle});
+    var poster=box.querySelector('button');if(poster)poster.addEventListener('click',function(){load(true)});
+    document.querySelectorAll('[data-scene]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();
+      box.scrollIntoView({behavior:'smooth',block:'center'});if(on)soundOn();else load(true)})});
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){if(!on){if(!saveData)load(false)}else cmd('playVideo')}else if(on)cmd('pauseVideo')})},{threshold:.5}).observe(box);}
+
+  /* films play muted while on screen (as on the portfolio) */
+  var vio=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;
+    if(e.isIntersecting){if(!x.src&&!c.saveData)x.src=x.dataset.src;if(x.src&&x.muted)x.play().catch(function(){})}else if(!x.paused&&x.muted)x.pause()})},{threshold:.4});
+  document.querySelectorAll('video[data-inview]').forEach(function(x){vio.observe(x)});
+
+  /* Carthage before/after */
+  var ba=document.getElementById('ba'),top=ba.querySelector('.top'),bot=ba.querySelector('.bot'),bar=ba.querySelector('.bar'),drag=false;
+  function setX(x){var b=ba.getBoundingClientRect(),p=Math.max(0,Math.min(1,(x-b.left)/b.width))*100;top.style.clipPath='inset(0 '+(100-p)+'% 0 0)';bar.style.left=p+'%'}
+  ba.addEventListener('pointerdown',function(e){drag=true;setX(e.clientX)});
+  addEventListener('pointermove',function(e){if(drag)setX(e.clientX)});
+  addEventListener('pointerup',function(){drag=false});
+  document.querySelectorAll('#baPick button').forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('#baPick button').forEach(function(x){x.classList.toggle('on',x===b)});
+    top.src='assets/img/places/'+b.dataset.a+'-3d.jpg';bot.src='assets/img/places/'+b.dataset.a+'-final.jpg'}});
+})();
+</script>
 </body>
 </html>
